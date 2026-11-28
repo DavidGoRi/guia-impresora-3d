@@ -1,6 +1,6 @@
 # Guía de tu primera impresora 3D
 
-A one-page Spanish guide to choosing, buying and setting up a first Bambu Lab 3D printer.
+A one-page guide to choosing, buying and setting up a first Bambu Lab 3D printer, in Spanish and English (ES / EN switch in the top bar; it picks your browser language the first time).
 
 **Open it:** https://davidgori.github.io/guia-impresora-3d/
 
@@ -15,7 +15,7 @@ Prices are Black Friday prices from the official EU store and specs from Bambu L
 
 ---
 
-**Español:** guía de una sola página para elegir, comprar y poner en marcha tu primera impresora 3D de Bambu Lab, con comparativa, precios, calculadoras, checklists y mantenimiento.
+**Español:** guía de una sola página, en español e inglés, para elegir, comprar y poner en marcha tu primera impresora 3D de Bambu Lab, con comparativa, precios, calculadoras, checklists y mantenimiento.
 
 ## Author
 
