@@ -1,0 +1,1666 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Guía para elegir, comprar y poner en marcha tu primera impresora 3D Bambu Lab: comparativa de modelos, precios, calculadora del pedido, filamento, accesorios y mantenimiento.">
+<meta name="theme-color" content="#cf4a12">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23cf4a12'/%3E%3Crect x='7' y='22' width='18' height='4' rx='1' fill='white'/%3E%3Crect x='10' y='16' width='12' height='4' rx='1' fill='white' opacity='.8'/%3E%3Crect x='13' y='10' width='6' height='4' rx='1' fill='white' opacity='.6'/%3E%3C/svg%3E">
+<style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
+<title>Guía de tu primera impresora 3D</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+<style>
+/* Layout: guía en tres capítulos (Elegir → Comprar → Al recibirla) en una columna aireada; barra superior fija con el progreso de lectura como capas impresas. A1 = naranja, A1 mini = turquesa. */
+:root{
+  --bg:#f5f6f7; --panel:#ffffff; --soft:#eceef1; --fg:#121417; --muted:#5b636c; --line:#dfe2e6;
+  --a1:#cf4a12; --a1-soft:rgba(207,74,18,.10); --mini:#0a8478; --mini-soft:rgba(10,132,120,.11);
+  --a2l:#6a55c9; --a2l-soft:rgba(106,85,201,.12); --ender:#7d8590; --ok:#1f8a4c; --warn:#b7791f; --no:#c0392b;
+  --shadow:0 1px 2px rgba(18,20,23,.05),0 8px 24px rgba(18,20,23,.07);
+  --fil1:#f2f2ee; --fil2:#8a8f95; --fil3:#cf4a12; --fil4:#1d1f22;
+  --display:"Bricolage Grotesque",ui-sans-serif,system-ui,sans-serif;
+  --body:"IBM Plex Sans",ui-sans-serif,system-ui,sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,Consolas,monospace;
+  --ease:cubic-bezier(.2,.7,.2,1);
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0f1113; --panel:#16191c; --soft:#1c2024; --fg:#eceef0; --muted:#9aa3ad; --line:#272c32;
+  --a1:#ff8a52; --a1-soft:rgba(255,138,82,.13); --mini:#3cc9b9; --mini-soft:rgba(60,201,185,.12);
+  --a2l:#a898ff; --a2l-soft:rgba(168,152,255,.14); --ender:#8d96a1; --ok:#4ccf83; --warn:#f0b54a; --no:#ff6b5e;
+  --shadow:0 1px 2px rgba(0,0,0,.3),0 10px 28px rgba(0,0,0,.35);
+  --fil1:#e9e9e4; --fil2:#8a8f95; --fil3:#ff8a52; --fil4:#41464d; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0f1113; --panel:#16191c; --soft:#1c2024; --fg:#eceef0; --muted:#9aa3ad; --line:#272c32;
+  --a1:#ff8a52; --a1-soft:rgba(255,138,82,.13); --mini:#3cc9b9; --mini-soft:rgba(60,201,185,.12);
+  --a2l:#a898ff; --a2l-soft:rgba(168,152,255,.14); --ender:#8d96a1; --ok:#4ccf83; --warn:#f0b54a; --no:#ff6b5e;
+  --shadow:0 1px 2px rgba(0,0,0,.3),0 10px 28px rgba(0,0,0,.35);
+  --fil1:#e9e9e4; --fil2:#8a8f95; --fil3:#ff8a52; --fil4:#41464d; color-scheme:dark}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:calc(env(safe-area-inset-top,0px) + 76px)}
+body{background:var(--bg);color:var(--fg);font-family:var(--body);font-size:15.5px;line-height:1.6;transition:background-color .3s,color .3s}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:30;background:var(--bg)}
+h1,h2,h3,h4{font-family:var(--display);text-wrap:balance;margin:0;line-height:1.1}
+h1{font-size:clamp(2.2rem,6vw,3.9rem);font-weight:800;letter-spacing:-.03em}
+h3{font-size:clamp(1.3rem,2.6vw,1.65rem);font-weight:700;letter-spacing:-.01em}
+h4{font-size:1.02rem;font-weight:700}
+p{margin:0;max-width:68ch}
+a{color:inherit;text-underline-offset:3px}
+a:hover{color:var(--a1)}
+.c-a1{color:var(--a1)} .c-mini{color:var(--mini)} .c-a2l{color:var(--a2l)}
+.eyebrow{font:600 .72rem var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.note{font-size:.84rem;color:var(--muted)}
+.mono{font-family:var(--mono);font-variant-numeric:tabular-nums}
+button:focus-visible,input:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:2px solid var(--a1);outline-offset:2px;border-radius:6px}
+
+/* barra superior */
+.bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:color-mix(in srgb,var(--bg) 82%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.bar-in{max-width:1080px;margin:0 auto;padding-block:10px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:flex;align-items:center;gap:14px}
+.brand{font:800 1rem var(--display);letter-spacing:-.01em;text-decoration:none;white-space:nowrap;display:flex;align-items:center;gap:8px}
+.brand i{width:10px;height:10px;border-radius:3px;background:var(--a1);display:inline-block}
+.nav{display:flex;gap:4px;margin-left:auto;overflow-x:auto;scrollbar-width:none}
+.nav a{font:500 .86rem var(--body);text-decoration:none;color:var(--muted);padding:6px 11px;border-radius:999px;white-space:nowrap;transition:color .2s,background-color .2s}
+.nav a:hover{color:var(--fg);background:var(--soft)}
+.nav a.on{color:var(--fg);background:var(--soft)}
+.nav a b{font-family:var(--mono);font-weight:600;color:var(--a1);margin-right:5px}
+.toggle{font:500 .8rem var(--mono);background:transparent;color:var(--fg);border:1px solid var(--line);border-radius:999px;padding:6px 12px;cursor:pointer;white-space:nowrap;transition:border-color .2s,transform .2s var(--ease)}
+.toggle:hover{border-color:var(--fg)}
+.toggle:active{transform:scale(.94)}
+.progress{height:3px;background:transparent;position:relative}
+.progress span{position:absolute;inset:0 auto 0 0;width:0;background:repeating-linear-gradient(90deg,var(--a1) 0 6px,color-mix(in srgb,var(--a1) 70%,var(--bg)) 6px 7px)}
+.layer{font:500 .72rem var(--mono);color:var(--muted);white-space:nowrap;font-variant-numeric:tabular-nums}
+@media (max-width:640px){.nav a span{display:none}.nav a b{margin:0}.layer{display:none}}
+
+.wrap{max-width:1080px;margin:0 auto;padding-block:8px 72px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:grid;gap:clamp(56px,8vw,96px)}
+
+/* portada */
+.hero{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:center;padding-top:clamp(28px,5vw,56px)}
+@media (max-width:820px){.hero{grid-template-columns:1fr}}
+.hero-txt{display:grid;gap:18px;min-width:0}
+.hero-txt>p{font-size:1.06rem;color:var(--muted)}
+.hero-txt>p b{color:var(--fg)}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+@media (max-width:560px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.stat{padding:12px 14px;border-radius:12px;background:var(--panel);border:1px solid var(--line);display:grid;gap:2px}
+.stat b{font:800 1.45rem/1.1 var(--display);letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.stat small{font-size:.78rem;color:var(--muted)}
+.stat.hot b{color:var(--a1)}
+.route{display:flex;flex-wrap:wrap;gap:8px}
+.route a{display:inline-flex;align-items:center;gap:8px;text-decoration:none;font:500 .88rem var(--body);padding:8px 14px 8px 8px;border-radius:999px;border:1px solid var(--line);background:var(--panel);transition:transform .25s var(--ease),border-color .2s}
+.route a:hover{transform:translateY(-2px);border-color:var(--a1);color:var(--fg)}
+.route a b{display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--a1-soft);color:var(--a1);font:600 .78rem var(--mono)}
+.printer{width:100%;max-width:420px;justify-self:center}
+@media (max-width:820px){.printer{max-width:280px}}
+.printer svg{display:block;width:100%;height:auto}
+.ly{transform-box:fill-box;transform-origin:center bottom;animation:capa .32s var(--ease) backwards}
+@keyframes capa{from{transform:scaleY(0) scaleX(.3);opacity:0}}
+.nozzle{animation:boquilla 2.9s linear backwards}
+@keyframes boquilla{from{transform:translateY(180px)}}
+.nozzle-x{animation:vaiven .38s ease-in-out 8 alternate}
+@keyframes vaiven{from{transform:translateX(-38px)}to{transform:translateX(38px)}}
+.spool-dot{animation:latido 2.9s steps(1) backwards}
+
+/* capítulos */
+.chapter{display:grid;gap:clamp(36px,5vw,56px)}
+.ch-head{display:grid;grid-template-columns:auto minmax(0,1fr);gap:18px;align-items:end;padding-bottom:18px;border-bottom:1px solid var(--line)}
+.ch-num{font:800 clamp(3.2rem,9vw,5.4rem)/.8 var(--display);color:var(--a1);letter-spacing:-.05em}
+.ch-head h2{font-size:clamp(1.9rem,5vw,2.9rem);font-weight:800;letter-spacing:-.03em}
+.ch-head p{color:var(--muted);margin-top:6px}
+section{display:grid;gap:18px;min-width:0}
+.sec-head{display:grid;gap:6px}
+
+/* elección */
+.picks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+@media (max-width:760px){.picks{grid-template-columns:1fr}}
+.pick{border:1px solid var(--line);border-radius:16px;padding:22px;display:grid;gap:10px;align-content:start;background:var(--panel);position:relative;overflow:hidden}
+.pick.a1{border-color:color-mix(in srgb,var(--a1) 55%,var(--line));box-shadow:var(--shadow)}
+.pick.a1::after{content:"";position:absolute;inset:0 0 auto;height:4px;background:var(--a1)}
+.pick.mini::after{content:"";position:absolute;inset:0 0 auto;height:4px;background:var(--mini);opacity:.6}
+.pick .tag{font:600 .7rem var(--mono);letter-spacing:.12em;text-transform:uppercase}
+.pick h4{font-size:1.35rem}
+.pricebig{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.pricebig b{font:800 2.5rem/1 var(--display);letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.pricebig s{color:var(--muted);font-family:var(--mono)}
+.pick ul{margin:0;padding-left:1.1em;display:grid;gap:3px;font-size:.93rem}
+.total{font:500 .82rem var(--mono);padding:5px 10px;border-radius:8px;background:var(--soft);justify-self:start}
+a.store{justify-self:start;margin-top:4px;padding:8px 14px;border-radius:999px;border:1px solid var(--line);font:600 .82rem var(--mono);color:var(--fg);text-decoration:none;transition:border-color .2s,color .2s,transform .25s var(--ease)}
+a.store:hover{border-color:var(--a1);color:var(--a1);transform:translateX(3px)}
+
+/* tablas */
+.tablebox{overflow-x:auto;border:1px solid var(--line);border-radius:14px;background:var(--panel)}
+table{border-collapse:collapse;width:100%;font-size:.9rem}
+.shops table{min-width:620px}
+th,td{padding:11px 14px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+tbody tr:last-child td,tbody tr:last-child th{border-bottom:0}
+thead th{font:600 .7rem var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);background:var(--soft)}
+tbody tr{transition:background-color .2s}
+tbody tr:hover td{background:color-mix(in srgb,var(--soft) 60%,transparent)}
+td.n{text-align:right;font-family:var(--mono);font-variant-numeric:tabular-nums;white-space:nowrap}
+tr.win td{background:var(--a1-soft)}
+tr.win td:first-child b::after{content:"más barata";margin-left:8px;font:600 .64rem var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--a1)}
+.grp td{background:var(--soft);font-family:var(--display);font-weight:700}
+
+/* simulador */
+.svgbox{overflow-x:auto} .svgbox svg{display:block;width:100%;height:auto}
+.vol{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:24px;align-items:start;padding:22px;border:1px solid var(--line);border-radius:16px;background:var(--panel)}
+@media (max-width:820px){.vol{grid-template-columns:1fr;padding:16px}}
+#pTop,#pSide{transition:width .45s var(--ease),height .45s var(--ease),y .45s var(--ease)}
+.legend{display:flex;flex-wrap:wrap;gap:12px;font-size:.82rem;color:var(--muted)}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.sw{width:14px;height:14px;border-radius:3px;display:inline-block;border:2px solid}
+.presets{display:flex;flex-wrap:wrap;gap:8px}
+.presets button{font:500 .82rem var(--body);background:transparent;color:var(--fg);border:1px solid var(--line);border-radius:999px;padding:6px 12px;cursor:pointer;transition:background-color .2s,color .2s,border-color .2s,transform .2s var(--ease)}
+.presets button:hover{border-color:var(--fg)}
+.presets button:active{transform:scale(.95)}
+.presets button[aria-pressed="true"]{background:var(--fg);color:var(--panel);border-color:var(--fg)}
+.controls{display:grid;gap:14px}
+.slider{display:grid;grid-template-columns:22px 1fr 70px;align-items:center;gap:10px;font-family:var(--mono);font-size:.85rem}
+.slider input{width:100%;accent-color:var(--a1)}
+.slider output{text-align:right;font-variant-numeric:tabular-nums}
+.fits{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.fit{border-radius:12px;padding:10px;border:1px solid var(--line);display:grid;gap:2px;text-align:center;font-size:.9rem;transition:opacity .3s,border-color .3s,background-color .3s}
+.fit b{font-family:var(--display)}
+.fit small{font-family:var(--mono);font-size:.78rem}
+.fit.yes{border-color:color-mix(in srgb,var(--ok) 45%,var(--line))}
+.fit.yes small{color:var(--ok)} .fit.no small{color:var(--no)} .fit.no{opacity:.6}
+.fit.pop{animation:pop .4s var(--ease)}
+@keyframes pop{40%{transform:scale(1.06)}}
+
+/* cara a cara */
+.vs tbody th{font:600 .7rem var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);width:170px}
+.vs thead th{font-family:var(--display);font-size:1rem;text-transform:none;letter-spacing:0}
+.vs td:first-child{font-weight:600}
+.vs table{min-width:0}
+td.best{background:var(--a1-soft)} td.best-m{background:var(--mini-soft)}
+.dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:7px;vertical-align:middle}
+.d-ok{background:var(--ok)} .d-warn{background:var(--warn)} .d-no{background:var(--no)}
+
+.cols2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+@media (max-width:760px){.cols2{grid-template-columns:1fr}}
+.tips{margin:0;padding:18px 18px 18px 36px;display:grid;gap:6px;font-size:.92rem;background:var(--panel);border:1px solid var(--line);border-radius:14px}
+.tips li::marker{color:var(--a1)}
+
+/* tarjetas */
+.item,.card-c,.spool{background:var(--panel);border:1px solid var(--line);border-radius:14px;transition:transform .3s var(--ease),box-shadow .3s var(--ease),border-color .3s}
+.item:hover,.spool:hover{transform:translateY(-3px);box-shadow:var(--shadow);border-color:color-mix(in srgb,var(--a1) 35%,var(--line))}
+.gear-group{display:grid;gap:12px}
+.gear-group>header{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.gear{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.gear.tri{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media (max-width:860px){.gear.tri{grid-template-columns:1fr}}
+@media (max-width:640px){.gear{grid-template-columns:1fr}}
+.item{display:grid;grid-template-columns:40px minmax(0,1fr);gap:14px;align-items:start;padding:16px}
+.item svg{width:40px;height:40px;transition:transform .4s var(--ease)}
+.item:hover svg{transform:rotate(-6deg) scale(1.08)}
+.item h4{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.item h4 span{font:500 .78rem var(--mono);color:var(--muted);white-space:nowrap}
+.item p{font-size:.88rem;color:var(--muted);margin-top:3px}
+.item a.mw{display:inline-block;margin-top:8px;font:500 .78rem var(--mono);color:var(--a1);text-decoration:none}
+.item a.mw:hover{text-decoration:underline}
+.prio{font:600 .68rem var(--mono);letter-spacing:.08em;text-transform:uppercase;padding:4px 10px;border-radius:999px}
+.p-1{background:var(--a1-soft);color:var(--a1)} .p-2{background:var(--mini-soft);color:var(--mini)} .p-3{background:var(--soft);color:var(--muted)}
+.sum{display:flex;flex-wrap:wrap;gap:10px 24px;padding:14px 18px;border:1px dashed var(--line);border-radius:12px;font-size:.9rem}
+.sum b{font-family:var(--mono)}
+
+.care{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+@media (max-width:760px){.care{grid-template-columns:1fr}}
+.card-c{padding:18px;display:grid;gap:12px;align-content:start}
+.checks{list-style:none;margin:0;padding:0;display:grid;gap:4px;font-size:.9rem}
+.checks li{display:grid;grid-template-columns:22px minmax(0,1fr);gap:10px;padding:6px 8px;margin:0 -8px;border-radius:8px}
+.checks li::before{content:"";width:16px;height:16px;margin-top:3px;border:2px solid var(--a1);border-radius:5px;transition:background-color .2s,border-color .2s}
+.checks li span{color:var(--muted)}
+.checks.tick li{cursor:pointer;transition:background-color .2s}
+.checks.tick li:hover{background:var(--soft)}
+.checks.tick li.done::before{background:var(--a1) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3.5 8.5l3 3 6-7' fill='none' stroke='white' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/12px no-repeat;animation:pop .35s var(--ease)}
+.checks.tick li.done>div{opacity:.5;text-decoration:line-through;text-decoration-color:var(--muted)}
+ol.checks{counter-reset:paso}
+ol.checks li::before{counter-increment:paso;content:counter(paso);border:0;border-radius:999px;background:var(--a1-soft);color:var(--a1);font:600 .72rem/18px var(--mono);text-align:center;width:18px;height:18px}
+ol.checks.tick li.done::before{content:"";background:var(--a1) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3.5 8.5l3 3 6-7' fill='none' stroke='white' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/11px no-repeat}
+.dont li::before{content:"✕";border:0;color:var(--no);font-weight:700;margin-top:0}
+.tickhint{font:500 .74rem var(--mono);color:var(--muted)}
+.easy{padding:14px 18px;border-radius:12px;background:var(--mini-soft);font-size:.94rem}
+.maint table{min-width:0}
+.maint td:first-child{font-family:var(--mono);font-size:.82rem;white-space:nowrap}
+.spools{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+@media (max-width:700px){.spools{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.spool{padding:16px;display:grid;gap:6px;justify-items:start}
+.spool svg{width:46px;height:46px;transition:transform .6s var(--ease)}
+.spool:hover svg{transform:rotate(200deg)}
+.spool p{font-size:.85rem;color:var(--muted)}
+.up table{min-width:0}
+.up td:nth-child(2),.up td:nth-child(3){font-family:var(--mono);white-space:nowrap}
+.up td:nth-child(3){font-weight:600}
+.up td:first-child a{text-decoration:underline;text-decoration-color:var(--a1)}
+.up tr.mine td{background:var(--a1-soft)}
+.up tr.rec td:first-child b::after{content:"recomendada";margin-left:8px;font:600 .62rem var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--a1)}
+.verdict{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+@media (max-width:760px){.verdict{grid-template-columns:1fr}}
+.verdict b.c-a1,.verdict b.c-mini{font-family:var(--mono)}
+
+.foot{font-size:.8rem;color:var(--muted);display:grid;gap:6px;border-top:1px solid var(--line);padding-top:20px}
+
+/* calculadora */
+.calc{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:16px;align-items:start}
+@media (max-width:760px){.calc{grid-template-columns:1fr}}
+.calc-list{list-style:none;margin:0;padding:8px;border:1px solid var(--line);border-radius:14px;background:var(--panel);display:grid}
+.calc-list label{display:grid;grid-template-columns:20px minmax(0,1fr) auto;gap:10px;align-items:center;padding:9px 10px;border-radius:8px;cursor:pointer;font-size:.92rem;transition:background-color .2s}
+.calc-list label:hover{background:var(--soft)}
+.calc-list input{accent-color:var(--a1);width:16px;height:16px;margin:0}
+.calc-list input:disabled+span{font-weight:600}
+.calc-list em{font:500 .84rem var(--mono);font-style:normal;color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap}
+.calc-list input:checked~em{color:var(--fg)}
+.calc-sep{font:600 .68rem var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);padding:12px 10px 4px}
+.calc-total{position:sticky;top:calc(env(safe-area-inset-top,0px) + 80px);padding:20px;border-radius:16px;background:var(--panel);border:1px solid color-mix(in srgb,var(--a1) 45%,var(--line));box-shadow:var(--shadow);display:grid;gap:10px}
+.calc-total b{font:800 clamp(2.4rem,6vw,3.2rem)/1 var(--display);letter-spacing:-.03em;color:var(--a1);font-variant-numeric:tabular-nums}
+.calc-total small{font-size:.84rem;color:var(--muted)}
+.calc-bar{height:8px;border-radius:99px;background:var(--soft);overflow:hidden}
+.calc-bar span{display:block;height:100%;width:0;border-radius:99px;background:var(--a1);transition:width .5s var(--ease)}
+.bump{animation:pop .35s var(--ease)}
+
+/* primera impresión */
+.steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;counter-reset:st}
+@media (max-width:900px){.steps{grid-template-columns:1fr}}
+.steps li{counter-increment:st;display:grid;gap:6px;align-content:start;padding:16px;border-radius:14px;background:var(--panel);border:1px solid var(--line)}
+.steps li::before{content:counter(st);font:800 1.8rem/1 var(--display);color:var(--a1)}
+.steps li b{font-family:var(--display);font-size:1rem;line-height:1.2}
+.steps li span{font-size:.86rem;color:var(--muted)}
+
+/* modelos */
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips button{font:500 .84rem var(--body);background:transparent;color:var(--fg);border:1px solid var(--line);border-radius:999px;padding:7px 14px;cursor:pointer;transition:background-color .2s,color .2s,border-color .2s,transform .2s var(--ease)}
+.chips button:hover{border-color:var(--fg)}
+.chips button:active{transform:scale(.95)}
+.chips button[aria-pressed="true"]{background:var(--fg);color:var(--panel);border-color:var(--fg)}
+.models{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+@media (max-width:900px){.models{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:560px){.models{grid-template-columns:1fr}}
+.model{display:grid;gap:8px;align-content:start;padding:16px;border-radius:14px;background:var(--panel);border:1px solid var(--line);transition:transform .3s var(--ease),box-shadow .3s var(--ease),border-color .3s,opacity .3s}
+.model:hover{transform:translateY(-3px);box-shadow:var(--shadow);border-color:color-mix(in srgb,var(--a1) 35%,var(--line))}
+.model header{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.mtag{font:600 .66rem var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.model[data-c="color"] .mtag{color:var(--a1)} .model[data-c="impresora"] .mtag{color:var(--mini)}
+.model p{font-size:.87rem;color:var(--muted)}
+.meta{display:flex;flex-wrap:wrap;gap:6px}
+.meta span{font:500 .74rem var(--mono);padding:3px 8px;border-radius:6px;background:var(--soft)}
+.model a{font:500 .8rem var(--mono);color:var(--a1);text-decoration:none;margin-top:2px}
+.model a:hover{text-decoration:underline}
+.hecho{width:26px;height:26px;border-radius:8px;border:2px solid var(--line);background:transparent;cursor:pointer;flex:none;transition:background-color .2s,border-color .2s}
+.hecho:hover{border-color:var(--a1)}
+.hecho[aria-pressed="true"]{background:var(--a1) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3.5 8.5l3 3 6-7' fill='none' stroke='white' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/14px no-repeat;border-color:var(--a1);animation:pop .35s var(--ease)}
+.model.done{opacity:.6}
+.model.done h4{text-decoration:line-through;text-decoration-color:var(--a1)}
+.model.sale{animation:entra .4s var(--ease) backwards}
+
+/* problemas */
+.fixes{display:grid;gap:8px}
+.fixes details{border:1px solid var(--line);border-radius:12px;background:var(--panel);transition:border-color .2s}
+.fixes details[open]{border-color:color-mix(in srgb,var(--a1) 40%,var(--line))}
+.fixes summary{cursor:pointer;list-style:none;padding:14px 16px;font-weight:600;display:flex;justify-content:space-between;gap:12px;align-items:center}
+.fixes summary::-webkit-details-marker{display:none}
+.fixes summary::after{content:"+";font:500 1.3rem/1 var(--mono);color:var(--a1);transition:transform .3s var(--ease)}
+.fixes details[open] summary::after{transform:rotate(45deg)}
+.fixes details p{padding:0 16px 16px;color:var(--muted);font-size:.92rem}
+.fixes details[open] p{animation:entra .35s var(--ease)}
+
+/* glosario */
+.search input{width:100%;max-width:360px;font:inherit;padding:10px 14px;border-radius:999px;border:1px solid var(--line);background:var(--panel);color:var(--fg);transition:border-color .2s}
+.search input:focus{outline:none;border-color:var(--a1)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.glos{margin:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 28px}
+@media (max-width:700px){.glos{grid-template-columns:1fr}}
+.glos div{padding:12px 0;border-bottom:1px solid var(--line);display:grid;gap:2px}
+.glos dt{font:700 .98rem var(--display)}
+.glos dd{margin:0;font-size:.88rem;color:var(--muted)}
+.glos mark{background:var(--a1-soft);color:inherit;border-radius:3px}
+
+/* calculadora completa */
+.presets2{display:flex;flex-wrap:wrap;gap:8px}
+.presets2 button{font:500 .86rem var(--body);background:transparent;color:var(--fg);border:1px solid var(--line);border-radius:999px;padding:8px 16px;cursor:pointer;transition:background-color .2s,color .2s,border-color .2s,transform .2s var(--ease)}
+.presets2 button:hover{border-color:var(--fg)}
+.presets2 button:active{transform:scale(.95)}
+.presets2 button[aria-pressed="true"]{background:var(--a1);color:#fff;border-color:var(--a1)}
+.calc{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:16px;align-items:start}
+@media (max-width:860px){.calc{grid-template-columns:1fr}}
+.cfg{display:grid;gap:14px;min-width:0}
+.cfg fieldset{margin:0;padding:16px;border:1px solid var(--line);border-radius:14px;background:var(--panel);display:grid;gap:12px;min-width:0}
+.cfg legend{font:600 .7rem var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--muted);padding:0 6px}
+.printers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+@media (max-width:480px){.printers{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.pr{position:relative;display:grid;justify-items:center;gap:2px;padding:10px 6px;border:1.5px solid var(--line);border-radius:12px;cursor:pointer;text-align:center;transition:border-color .2s,background-color .2s,transform .25s var(--ease)}
+.pr:hover{transform:translateY(-2px);border-color:color-mix(in srgb,var(--a1) 40%,var(--line))}
+.pr input,.seg input,.acc input{position:absolute;opacity:0;pointer-events:none}
+.pr svg{width:100%;max-width:110px;height:auto;transition:transform .35s var(--ease)}
+.pr b{font-family:var(--display);font-size:.98rem}
+.pr small{font:500 .72rem var(--mono);color:var(--muted)}
+.pr:has(input:checked){border-color:var(--a1);background:var(--a1-soft)}
+.pr:has(input:checked) svg{transform:scale(1.06)}
+.pr:has(input:focus-visible),.seg label:has(input:focus-visible),.acc:has(input:focus-visible){outline:2px solid var(--a1);outline-offset:2px}
+.seg{display:flex;flex-wrap:wrap;gap:4px;padding:4px;border-radius:12px;background:var(--soft)}
+.seg label{position:relative;flex:1 1 auto;text-align:center;cursor:pointer;border-radius:9px;transition:background-color .2s,box-shadow .2s}
+.seg label span{display:block;padding:8px 10px;font-size:.84rem;font-weight:500}
+.seg label:has(input:checked){background:var(--panel);box-shadow:var(--shadow)}
+.seg label.off{opacity:.4;cursor:not-allowed}
+.fil{display:grid;gap:8px}
+.filrow{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:12px;align-items:center}
+.filrow svg{width:44px;height:44px;transition:transform .5s var(--ease)}
+.filrow:hover svg{transform:rotate(120deg)}
+.filrow b{font-family:var(--display);display:block}
+.filrow small{font:500 .76rem var(--mono);color:var(--muted)}
+.step{display:flex;align-items:center;border:1px solid var(--line);border-radius:999px;overflow:hidden}
+.step button{width:34px;height:34px;border:0;background:transparent;color:var(--fg);font:600 1.1rem var(--mono);cursor:pointer;transition:background-color .2s}
+.step button:hover{background:var(--soft)}
+.step output{min-width:28px;text-align:center;font:600 .95rem var(--mono);font-variant-numeric:tabular-nums}
+.accs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+@media (max-width:520px){.accs{grid-template-columns:1fr}}
+.acc{position:relative;display:grid;grid-template-columns:32px minmax(0,1fr) auto;gap:10px;align-items:center;padding:8px 10px;border:1.5px solid var(--line);border-radius:10px;cursor:pointer;font-size:.88rem;transition:border-color .2s,background-color .2s}
+.acc svg{width:32px;height:32px;transition:transform .3s var(--ease)}
+.acc em{font:500 .78rem var(--mono);font-style:normal;color:var(--muted);white-space:nowrap}
+.acc:hover{border-color:color-mix(in srgb,var(--a1) 40%,var(--line))}
+.acc:has(input:checked){border-color:var(--a1);background:var(--a1-soft)}
+.acc:has(input:checked) svg{transform:scale(1.12) rotate(-6deg)}
+.acc:has(input:checked) em{color:var(--fg)}
+.calc-total{position:sticky;top:calc(env(safe-area-inset-top,0px) + 80px);padding:18px;border-radius:16px;background:var(--panel);border:1px solid color-mix(in srgb,var(--a1) 45%,var(--line));box-shadow:var(--shadow);display:grid;gap:10px}
+.calc-total .prev{width:100%;height:auto;max-height:130px}
+.calc-total .prev use{transition:opacity .3s}
+.calc-total b#calcTotal{font:800 clamp(2.4rem,6vw,3.2rem)/1 var(--display);letter-spacing:-.03em;color:var(--a1);font-variant-numeric:tabular-nums}
+.stack{display:flex;height:10px;border-radius:99px;overflow:hidden;background:var(--soft);gap:2px}
+.stack span{display:block;height:100%;transition:width .5s var(--ease)}
+.s1,.k1{background:var(--a1)} .s2,.k2{background:var(--ender)} .s3,.k3{background:var(--mini)} .s4,.k4{background:var(--warn)}
+.lines{list-style:none;margin:0;padding:0;display:grid;gap:6px;font-size:.86rem}
+.lines li{display:grid;grid-template-columns:10px minmax(0,1fr) auto;gap:8px;align-items:baseline}
+.lines .k{width:10px;height:10px;border-radius:3px;display:inline-block}
+.lines em{font:600 .82rem var(--mono);font-style:normal;font-variant-numeric:tabular-nums;white-space:nowrap}
+.calc-msg{font-size:.84rem;padding:10px 12px;border-radius:10px;background:var(--mini-soft)}
+.calc-msg:empty{display:none}
+
+/* imágenes en tarjetas */
+.pick .pimg{width:100%;max-width:300px;height:auto;justify-self:center;transition:transform .5s var(--ease)}
+.pick:hover .pimg{transform:scale(1.04)}
+.mimg{width:72px;height:72px;transition:transform .4s var(--ease)}
+.model:hover .mimg{transform:rotate(-6deg) scale(1.08)}
+.thumb{width:54px;height:auto;vertical-align:middle;margin-right:10px;flex:none}
+.up td:first-child .cell{display:flex;align-items:center}
+
+/* capítulo 1 ampliado */
+.pks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+@media (max-width:900px){.pks{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:560px){.pks{grid-template-columns:1fr}}
+.pk{position:relative;display:grid;gap:8px;align-content:start;padding:18px;border-radius:16px;background:var(--panel);border:1px solid var(--line);overflow:hidden;transition:transform .3s var(--ease),box-shadow .3s var(--ease),border-color .3s}
+.pk:hover{transform:translateY(-3px);box-shadow:var(--shadow)}
+.pk.feat{border-color:color-mix(in srgb,var(--a1) 55%,var(--line));box-shadow:var(--shadow)}
+.pk.feat::after{content:"";position:absolute;inset:0 0 auto;height:4px;background:var(--a1)}
+.pk .tag{font:600 .68rem var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.pk .tag.c-a1{color:var(--a1)} .pk .tag.c-mini{color:var(--mini)}
+.pk .pimg{width:100%;height:auto;transition:transform .5s var(--ease)}
+.pk:hover .pimg{transform:scale(1.04)}
+.pk h4{font-size:1.2rem}
+.pk-price{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.pk-price b{font:800 1.9rem/1 var(--display);letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.pk.feat .pk-price b{color:var(--a1)}
+.pk-price s{font:500 .85rem var(--mono);color:var(--muted)}
+.pk-price small{font:500 .75rem var(--mono);color:var(--muted);flex-basis:100%}
+.pk ul{margin:0;padding-left:1.1em;display:grid;gap:3px;font-size:.88rem;color:var(--muted)}
+
+.vs-tools{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.switch{display:inline-flex;align-items:center;gap:10px;font-size:.9rem;cursor:pointer;position:relative}
+.switch input{position:absolute;opacity:0}
+.switch span{width:38px;height:22px;border-radius:99px;background:var(--line);position:relative;transition:background-color .25s}
+.switch span::after{content:"";position:absolute;top:3px;left:3px;width:16px;height:16px;border-radius:50%;background:var(--panel);box-shadow:0 1px 3px rgba(0,0,0,.25);transition:transform .25s var(--ease)}
+.switch input:checked+span{background:var(--a1)}
+.switch input:checked+span::after{transform:translateX(16px)}
+.switch input:focus-visible+span{outline:2px solid var(--a1);outline-offset:2px}
+table.big{min-width:780px;font-size:.84rem}
+table.big thead th{text-transform:none;letter-spacing:0;font:700 .92rem var(--display);color:var(--fg);text-align:center;vertical-align:bottom}
+table.big thead th .thumb{display:block;margin:0 auto 4px;width:62px}
+table.big tbody th{font:600 .7rem var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--muted);white-space:nowrap;position:sticky;left:0;background:var(--panel);z-index:1}
+table.big td{text-align:center}
+table.big .col-a1{background:var(--a1-soft)}
+table.big thead .col-a1{background:color-mix(in srgb,var(--a1) 16%,var(--soft))}
+table.big tr.same td{color:var(--muted)}
+.vs.dif table.big tr.same{display:none}
+table.big tbody tr{animation:none}
+.vs.dif table.big tbody tr:not(.same){animation:entra .35s var(--ease)}
+
+.litros{display:grid;gap:6px;padding-top:6px}
+.lt{display:grid;grid-template-columns:112px minmax(0,1fr) 40px;gap:8px;align-items:center;font-size:.82rem}
+.lt i{display:block;height:10px;border-radius:99px;background:var(--c);width:var(--w);transform-origin:left;animation:crece .9s var(--ease) backwards}
+.lt b{font:600 .8rem var(--mono);text-align:right}
+@keyframes crece{from{transform:scaleX(0)}}
+.fits{grid-template-columns:repeat(auto-fit,minmax(104px,1fr))}
+
+.gains{display:grid;gap:8px}
+.gr{display:grid;grid-template-columns:64px minmax(0,1fr);gap:12px;align-items:center;padding:10px 14px;border-radius:12px;background:var(--panel);border:1px solid var(--line);transition:border-color .3s}
+.gr:hover{border-color:color-mix(in srgb,var(--a1) 40%,var(--line))}
+.gr.me{border-color:color-mix(in srgb,var(--a1) 55%,var(--line));background:var(--a1-soft)}
+.gr .thumb{width:64px;margin:0}
+.gr-main{display:grid;gap:4px;min-width:0}
+.gr-top{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.gr-top b{font-family:var(--display)}
+.gr-top .mono{font-size:.84rem}
+.gr-bar{height:8px;border-radius:99px;background:var(--soft);overflow:hidden}
+.gr-bar i{display:block;height:100%;width:var(--w);background:var(--a1);border-radius:99px;transform-origin:left;animation:crece 1s var(--ease) backwards}
+.gr small{font-size:.82rem;color:var(--muted)}
+
+.chooser{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:16px;padding:18px;border-radius:16px;border:1px solid var(--line);background:var(--panel)}
+@media (max-width:820px){.chooser{grid-template-columns:1fr}}
+.ch-q{display:grid;gap:12px;min-width:0}
+.ch-q fieldset{margin:0;padding:0;border:0;display:grid;gap:6px;min-width:0}
+.ch-q legend{font-weight:600;font-size:.9rem;padding:0;margin-bottom:6px}
+.ch-q input[type=range]{width:100%;accent-color:var(--a1)}
+.ch-q .seg input{position:absolute;opacity:0;pointer-events:none}
+.ch-a{display:grid;gap:6px;align-content:start;justify-items:start;padding:16px;border-radius:14px;background:var(--a1-soft)}
+.ch-a .pimg{width:100%;height:auto}
+.ch-a #chName{font:800 1.6rem/1.1 var(--display);letter-spacing:-.02em}
+.ch-a #chPrice{font-size:1rem;color:var(--a1);font-weight:600}
+.ch-a p{font-size:.9rem}
+.ch-a.cambia{animation:pop .4s var(--ease)}
+
+.shops .up table{min-width:560px}
+.shops td s{color:var(--muted)}
+td.save{color:var(--ok);font-weight:600}
+.ship{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+@media (max-width:760px){.ship{grid-template-columns:1fr}}
+
+/* capítulo 3 ampliado */
+.tips4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+@media (max-width:900px){.tips4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:480px){.tips4{grid-template-columns:1fr}}
+.tip{display:grid;gap:6px;align-content:start;padding:16px;border-radius:14px;background:var(--panel);border:1px solid var(--line);transition:transform .3s var(--ease),box-shadow .3s var(--ease)}
+.tip:hover{transform:translateY(-3px);box-shadow:var(--shadow)}
+.tip svg{width:40px;height:40px;transition:transform .4s var(--ease)}
+.tip:hover svg{transform:scale(1.12) rotate(-6deg)}
+.tip p{font-size:.86rem;color:var(--muted)}
+
+.week{grid-template-columns:repeat(7,minmax(0,1fr));gap:8px!important}
+@media (max-width:980px){.week{grid-template-columns:1fr}}
+.week li{margin:0!important;padding:14px!important;border:1px solid var(--line);border-radius:12px;background:var(--panel);grid-template-columns:1fr!important;gap:8px!important;align-content:start}
+@media (max-width:980px){.week li{grid-template-columns:22px minmax(0,1fr)!important}}
+.week li b{display:block;font-family:var(--display);font-size:.95rem;margin-bottom:2px}
+.week li span{font-size:.84rem}
+.week li.done{background:var(--a1-soft);border-color:color-mix(in srgb,var(--a1) 45%,var(--line))}
+
+.sets{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+@media (max-width:860px){.sets{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:520px){.sets{grid-template-columns:1fr}}
+.set{display:grid;gap:8px;align-content:start;padding:16px;border-radius:14px;background:var(--panel);border:1px solid var(--line);transition:transform .3s var(--ease),box-shadow .3s var(--ease)}
+.set:hover{transform:translateY(-3px);box-shadow:var(--shadow)}
+.set svg{width:64px;height:40px}
+.set dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:4px 12px;font-size:.86rem}
+.set dt{color:var(--muted)}
+.set dd{margin:0;font-family:var(--mono);font-weight:600;text-align:right}
+.set p{font-size:.84rem;color:var(--muted)}
+
+.coste{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:16px;align-items:start}
+@media (max-width:760px){.coste{grid-template-columns:1fr}}
+.cf{display:grid;grid-template-columns:minmax(0,1fr) 120px;gap:10px 14px;align-items:center;padding:18px;border:1px solid var(--line);border-radius:14px;background:var(--panel)}
+.cf label{font-size:.9rem}
+.cf label span{font:500 .74rem var(--mono);color:var(--muted);margin-left:4px}
+.cf input{width:100%;font:500 .95rem var(--mono);padding:8px 10px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--fg);text-align:right;transition:border-color .2s}
+.cf input:focus{outline:none;border-color:var(--a1)}
+.co-out{display:grid;gap:10px;padding:18px;border-radius:16px;background:var(--panel);border:1px solid color-mix(in srgb,var(--a1) 45%,var(--line));box-shadow:var(--shadow)}
+.co-out b{font:800 clamp(2.2rem,6vw,3rem)/1 var(--display);color:var(--a1);font-variant-numeric:tabular-nums}
+
+.links{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+@media (max-width:900px){.links{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:480px){.links{grid-template-columns:1fr}}
+.lk{display:grid;gap:4px;align-content:start;padding:16px;border-radius:14px;background:var(--panel);border:1px solid var(--line);text-decoration:none;transition:transform .3s var(--ease),border-color .3s,box-shadow .3s}
+.lk:hover{transform:translateY(-3px);border-color:var(--a1);box-shadow:var(--shadow);color:var(--fg)}
+.lk svg{width:40px;height:40px;margin-bottom:4px}
+.lk b{font-family:var(--display)}
+.lk span{font-size:.84rem;color:var(--muted)}
+
+.mlog{display:grid;gap:4px;justify-items:start}
+.mlog button{font:600 .74rem var(--mono);padding:5px 10px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--fg);cursor:pointer;transition:border-color .2s,background-color .2s,transform .2s var(--ease)}
+.mlog button:hover{border-color:var(--a1)}
+.mlog button:active{transform:scale(.94)}
+.mlog small{font:500 .72rem var(--mono);color:var(--muted)}
+.mlog small.toca{color:var(--no)} .mlog small.bien{color:var(--ok)}
+
+/* aparición al hacer scroll: solo movimiento, el contenido ya es visible en reposo */
+@keyframes entra{from{opacity:0;transform:translateY(18px)}}
+.in{animation:entra .6s var(--ease) backwards}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <!-- Impresoras (160 × 120) -->
+    <symbol id="i-a1" viewBox="0 0 160 120">
+      <rect x="14" y="16" width="9" height="80" rx="2" fill="var(--muted)"/>
+      <rect x="117" y="16" width="9" height="80" rx="2" fill="var(--muted)"/>
+      <rect x="12" y="11" width="116" height="7" rx="3" fill="var(--fg)"/>
+      <rect x="23" y="47" width="94" height="5" rx="2" fill="var(--muted)"/>
+      <rect x="62" y="40" width="17" height="18" rx="3" fill="var(--fg)"/>
+      <path d="M67 58h7l-2.5 5h-2z" fill="var(--a1)"/>
+      <rect x="44" y="78" width="40" height="5" rx="1" fill="var(--fil3)"/>
+      <rect x="50" y="72" width="28" height="6" rx="1" fill="var(--fil3)" opacity=".75"/>
+      <rect x="26" y="84" width="88" height="6" rx="2" fill="var(--a1)" opacity=".9"/>
+      <rect x="10" y="92" width="120" height="16" rx="4" fill="var(--fg)"/>
+      <rect x="16" y="96" width="14" height="8" rx="1.5" fill="var(--mini)"/>
+    </symbol>
+    <symbol id="i-mini" viewBox="0 0 160 120">
+      <rect x="30" y="16" width="11" height="80" rx="2" fill="var(--muted)"/>
+      <rect x="28" y="12" width="15" height="6" rx="2" fill="var(--fg)"/>
+      <rect x="41" y="48" width="66" height="6" rx="2" fill="var(--muted)"/>
+      <rect x="78" y="41" width="16" height="18" rx="3" fill="var(--fg)"/>
+      <path d="M83 59h6l-2 5h-2z" fill="var(--a1)"/>
+      <rect x="70" y="78" width="30" height="5" rx="1" fill="var(--fil3)"/>
+      <rect x="54" y="84" width="62" height="6" rx="2" fill="var(--mini)" opacity=".9"/>
+      <rect x="26" y="92" width="96" height="16" rx="4" fill="var(--fg)"/>
+      <rect x="31" y="96" width="12" height="8" rx="1.5" fill="var(--mini)"/>
+    </symbol>
+    <symbol id="i-a2l" viewBox="0 0 160 120">
+      <rect x="6" y="8" width="9" height="88" rx="2" fill="var(--muted)"/>
+      <rect x="145" y="8" width="9" height="88" rx="2" fill="var(--muted)"/>
+      <rect x="4" y="4" width="152" height="7" rx="3" fill="var(--fg)"/>
+      <rect x="15" y="42" width="130" height="5" rx="2" fill="var(--muted)"/>
+      <rect x="72" y="35" width="17" height="18" rx="3" fill="var(--fg)"/>
+      <path d="M77 53h7l-2.5 5h-2z" fill="var(--a1)"/>
+      <rect x="40" y="66" width="70" height="17" rx="2" fill="var(--fil2)"/>
+      <rect x="18" y="84" width="124" height="6" rx="2" fill="var(--a1)" opacity=".9"/>
+      <rect x="2" y="92" width="156" height="16" rx="4" fill="var(--fg)"/>
+      <rect x="8" y="96" width="14" height="8" rx="1.5" fill="var(--mini)"/>
+    </symbol>
+    <symbol id="i-box" viewBox="0 0 160 120">
+      <rect x="28" y="10" width="104" height="100" rx="7" fill="var(--fg)"/>
+      <rect x="37" y="24" width="86" height="72" rx="3" fill="var(--soft)"/>
+      <rect x="40" y="15" width="22" height="6" rx="1.5" fill="var(--mini)"/>
+      <rect x="41" y="40" width="78" height="4" rx="1.5" fill="var(--muted)"/>
+      <rect x="72" y="33" width="15" height="16" rx="3" fill="var(--fg)"/>
+      <path d="M77 49h6l-2 4h-2z" fill="var(--a1)"/>
+      <rect x="64" y="72" width="32" height="10" rx="1" fill="var(--fil3)"/>
+      <rect x="44" y="82" width="72" height="5" rx="1.5" fill="var(--a1)" opacity=".9"/>
+      <rect x="28" y="100" width="104" height="10" rx="3" fill="var(--fg)" opacity=".6"/>
+    </symbol>
+    <symbol id="i-p2s" viewBox="0 0 160 120">
+      <rect x="28" y="10" width="104" height="100" rx="7" fill="var(--fg)"/>
+      <rect x="37" y="24" width="86" height="72" rx="3" fill="var(--soft)"/>
+      <rect x="40" y="14" width="44" height="8" rx="2" fill="var(--mini)"/><circle cx="118" cy="18" r="3" fill="var(--a1)"/>
+      <rect x="41" y="40" width="78" height="4" rx="1.5" fill="var(--muted)"/>
+      <rect x="72" y="33" width="15" height="16" rx="3" fill="var(--fg)"/>
+      <path d="M77 49h6l-2 4h-2z" fill="var(--a1)"/>
+      <rect x="64" y="72" width="32" height="10" rx="1" fill="var(--fil3)"/>
+      <rect x="44" y="82" width="72" height="5" rx="1.5" fill="var(--a1)" opacity=".9"/>
+      <rect x="28" y="100" width="104" height="10" rx="3" fill="var(--fg)" opacity=".6"/>
+    </symbol>
+    <symbol id="i-x2d" viewBox="0 0 160 120">
+      <rect x="28" y="10" width="104" height="100" rx="7" fill="var(--fg)"/>
+      <rect x="37" y="24" width="86" height="72" rx="3" fill="var(--soft)"/>
+      <rect x="40" y="15" width="22" height="6" rx="1.5" fill="var(--mini)"/>
+      <rect x="41" y="40" width="78" height="4" rx="1.5" fill="var(--muted)"/>
+      <rect x="64" y="33" width="32" height="16" rx="3" fill="var(--fg)"/>
+      <path d="M68 49h6l-2 4h-2zM86 49h6l-2 4h-2z" fill="var(--a1)"/>
+      <rect x="62" y="70" width="36" height="12" rx="1" fill="var(--fil3)"/>
+      <rect x="66" y="64" width="10" height="6" fill="var(--fil1)" stroke="var(--line)"/>
+      <rect x="44" y="82" width="72" height="5" rx="1.5" fill="var(--a1)" opacity=".9"/>
+      <rect x="28" y="100" width="104" height="10" rx="3" fill="var(--fg)" opacity=".6"/>
+    </symbol>
+    <!-- Cargadores (100 × 120) -->
+    <symbol id="i-amslite" viewBox="0 0 100 120">
+      <rect x="46" y="44" width="8" height="58" rx="2" fill="var(--muted)"/>
+      <rect x="26" y="100" width="48" height="8" rx="3" fill="var(--fg)"/>
+      <g stroke="var(--line)" stroke-width="1.5">
+        <circle cx="50" cy="20" r="15" fill="var(--fil1)"/><circle cx="78" cy="46" r="15" fill="var(--fil2)"/>
+        <circle cx="50" cy="72" r="15" fill="var(--fil3)"/><circle cx="22" cy="46" r="15" fill="var(--fil4)"/>
+      </g>
+      <g fill="var(--panel)"><circle cx="50" cy="20" r="4"/><circle cx="78" cy="46" r="4"/><circle cx="50" cy="72" r="4"/><circle cx="22" cy="46" r="4"/></g>
+      <circle cx="50" cy="46" r="7" fill="var(--fg)"/>
+    </symbol>
+    <symbol id="i-ams" viewBox="0 0 160 40">
+      <rect x="28" y="4" width="104" height="32" rx="6" fill="var(--fg)"/>
+      <rect x="34" y="9" width="92" height="20" rx="3" fill="var(--soft)"/>
+      <g stroke="var(--line)" stroke-width="1"><rect x="40" y="11" width="16" height="16" rx="8" fill="var(--fil1)"/><rect x="62" y="11" width="16" height="16" rx="8" fill="var(--fil2)"/><rect x="84" y="11" width="16" height="16" rx="8" fill="var(--fil3)"/><rect x="106" y="11" width="16" height="16" rx="8" fill="var(--fil4)"/></g>
+    </symbol>
+    <!-- Bobina (64 × 64), color con currentColor -->
+    <symbol id="i-spool" viewBox="0 0 64 64">
+      <circle cx="32" cy="32" r="28" fill="currentColor" stroke="var(--line)" stroke-width="2"/>
+      <circle cx="32" cy="32" r="28" fill="none" stroke="var(--fg)" stroke-opacity=".12" stroke-width="10" stroke-dasharray="1.5 3"/>
+      <circle cx="32" cy="32" r="10" fill="var(--panel)" stroke="var(--line)" stroke-width="2"/>
+    </symbol>
+    <!-- Accesorios (40 × 40) -->
+    <symbol id="a-alc" viewBox="0 0 40 40"><rect x="13" y="4" width="14" height="6" rx="1.5" fill="var(--muted)"/><rect x="10" y="10" width="20" height="26" rx="4" fill="var(--a1-soft)" stroke="var(--a1)" stroke-width="2.5"/><path d="M14 24h12" stroke="var(--a1)" stroke-width="2.5"/></symbol>
+    <symbol id="a-caja" viewBox="0 0 40 40"><rect x="5" y="12" width="30" height="22" rx="3" fill="var(--a1-soft)" stroke="var(--a1)" stroke-width="2.5"/><path d="M5 18h30" stroke="var(--a1)" stroke-width="2"/><circle cx="14" cy="26" r="2" fill="var(--muted)"/><circle cx="20" cy="27" r="2" fill="var(--muted)"/><circle cx="26" cy="26" r="2" fill="var(--muted)"/></symbol>
+    <symbol id="a-ali" viewBox="0 0 40 40"><path d="M8 34l12-14M32 34L20 20" stroke="var(--muted)" stroke-width="3" stroke-linecap="round"/><path d="M20 20l-5-14h3l2 9 2-9h3z" fill="var(--a1)"/></symbol>
+    <symbol id="a-bal" viewBox="0 0 40 40"><rect x="4" y="26" width="32" height="8" rx="1.5" fill="var(--muted)"/><rect x="10" y="10" width="20" height="14" rx="2" fill="var(--a1-soft)" stroke="var(--a1)" stroke-width="2.5"/><path d="M6 20h4M30 20h4" stroke="var(--a1)" stroke-width="2"/></symbol>
+    <symbol id="a-placa" viewBox="0 0 40 40"><rect x="4" y="16" width="32" height="10" rx="2" fill="none" stroke="var(--muted)" stroke-width="2.5"/><path d="M4 21h32" stroke="var(--muted)" stroke-dasharray="2 3"/><rect x="8" y="9" width="24" height="5" rx="1.5" fill="var(--a1-soft)" stroke="var(--a1)"/></symbol>
+    <symbol id="a-hot" viewBox="0 0 40 40"><path d="M13 5h14v12l-4 9h-6l-4-9z" fill="var(--soft)" stroke="var(--muted)" stroke-width="2.5"/><path d="M20 26v8" stroke="var(--a1)" stroke-width="3.5" stroke-linecap="round"/></symbol>
+    <symbol id="a-sec" viewBox="0 0 40 40"><rect x="6" y="8" width="28" height="24" rx="4" fill="var(--soft)" stroke="var(--muted)" stroke-width="2.5"/><path d="M13 18c2-4 5-4 7 0s5 4 7 0" fill="none" stroke="var(--a1)" stroke-width="2.5"/><path d="M12 26h16" stroke="var(--muted)" stroke-width="2"/></symbol>
+    <symbol id="a-acei" viewBox="0 0 40 40"><path d="M20 5c5 8 10 13 10 19a10 10 0 0 1-20 0c0-6 5-11 10-19z" fill="var(--a1-soft)" stroke="var(--a1)" stroke-width="2.5"/><path d="M15 25a5 5 0 0 0 5 5" fill="none" stroke="var(--a1)" stroke-width="2"/></symbol>
+    <!-- Modelos para imprimir (64 × 64) -->
+    <symbol id="m-benchy" viewBox="0 0 64 64"><rect x="34" y="12" width="6" height="12" rx="1" fill="var(--fil4)"/><rect x="20" y="22" width="24" height="16" rx="2" fill="var(--fil3)"/><rect x="24" y="26" width="6" height="6" rx="1" fill="var(--panel)"/><rect x="34" y="26" width="6" height="6" rx="1" fill="var(--panel)"/><path d="M6 38h52l-8 14H14z" fill="var(--a1)"/><path d="M4 56c6-3 10 3 16 0s10 3 16 0 10 3 16 0 8 2 8 2" fill="none" stroke="var(--mini)" stroke-width="2"/></symbol>
+    <symbol id="m-purga" viewBox="0 0 64 64"><path d="M12 20h40l-5 36H17z" fill="var(--soft)" stroke="var(--fg)" stroke-width="2.5" stroke-linejoin="round"/><circle cx="26" cy="14" r="4" fill="var(--fil3)"/><circle cx="36" cy="9" r="3.5" fill="var(--fil2)"/><circle cx="34" cy="17" r="3" fill="var(--fil1)" stroke="var(--line)"/><circle cx="24" cy="44" r="4" fill="var(--fil3)"/><circle cx="34" cy="47" r="4" fill="var(--fil4)"/><circle cx="40" cy="40" r="3.5" fill="var(--fil2)"/></symbol>
+    <symbol id="m-clip" viewBox="0 0 64 64"><circle cx="30" cy="34" r="24" fill="var(--fil2)" stroke="var(--line)" stroke-width="2"/><circle cx="30" cy="34" r="8" fill="var(--panel)" stroke="var(--line)" stroke-width="2"/><path d="M46 14l12-6v10l-10 4z" fill="var(--a1)"/><path d="M47 18c3 2 6 3 9 3" stroke="var(--fg)" stroke-width="2" fill="none"/></symbol>
+    <symbol id="m-cable" viewBox="0 0 64 64"><path d="M4 40h56" stroke="var(--fg)" stroke-width="5" stroke-linecap="round"/><path d="M22 52V30a10 10 0 0 1 20 0v22" fill="none" stroke="var(--a1)" stroke-width="6" stroke-linecap="round"/><rect x="14" y="50" width="36" height="6" rx="2" fill="var(--a1)"/></symbol>
+    <symbol id="m-llavero" viewBox="0 0 64 64"><circle cx="14" cy="18" r="8" fill="none" stroke="var(--muted)" stroke-width="3"/><rect x="12" y="22" width="46" height="26" rx="8" fill="var(--fil4)"/><circle cx="20" cy="30" r="3" fill="var(--panel)"/><path d="M28 32h6M37 32h5M45 32h6M28 40h22" stroke="var(--fil3)" stroke-width="4" stroke-linecap="round"/></symbol>
+    <symbol id="m-muestras" viewBox="0 0 64 64"><rect x="6" y="14" width="22" height="38" rx="3" fill="var(--fil3)"/><rect x="21" y="16" width="22" height="38" rx="3" fill="var(--fil1)" stroke="var(--line)"/><rect x="36" y="18" width="22" height="38" rx="3" fill="var(--fil2)"/><circle cx="47" cy="25" r="3" fill="var(--panel)"/></symbol>
+    <symbol id="m-movil" viewBox="0 0 64 64"><rect x="24" y="6" width="22" height="40" rx="4" fill="var(--fg)" transform="rotate(14 35 26)"/><rect x="27" y="10" width="16" height="30" rx="2" fill="var(--mini)" opacity=".6" transform="rotate(14 35 26)"/><path d="M10 56h44l-6-14H30l-6 8H14z" fill="var(--a1)"/></symbol>
+    <symbol id="m-posavasos" viewBox="0 0 64 64"><circle cx="32" cy="34" r="24" fill="var(--fil1)" stroke="var(--line)" stroke-width="2"/><circle cx="32" cy="34" r="16" fill="none" stroke="var(--fil3)" stroke-width="5"/><path d="M24 34l6 6 10-12" fill="none" stroke="var(--fil4)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="m-dragon" viewBox="0 0 64 64"><g fill="var(--fil3)" stroke="var(--panel)" stroke-width="1.5"><ellipse cx="10" cy="44" rx="4" ry="3"/><ellipse cx="18" cy="42" rx="5" ry="4"/><ellipse cx="27" cy="38" rx="6" ry="5"/><ellipse cx="37" cy="34" rx="7" ry="6"/></g><path d="M44 22l14 4-10 10z" fill="var(--a1)"/><circle cx="50" cy="27" r="1.6" fill="var(--panel)"/><path d="M30 33l-6-14 12 8zM38 29l2-14 6 12z" fill="var(--fil2)"/><path d="M26 44v8M38 40v10" stroke="var(--fg)" stroke-width="3" stroke-linecap="round"/></symbol>
+    <symbol id="m-grid" viewBox="0 0 64 64"><rect x="4" y="38" width="56" height="16" rx="2" fill="var(--soft)" stroke="var(--muted)" stroke-width="2"/><path d="M18 38v16M32 38v16M46 38v16" stroke="var(--muted)" stroke-width="1.5"/><rect x="6" y="18" width="24" height="22" rx="3" fill="var(--fil2)"/><rect x="34" y="26" width="24" height="14" rx="3" fill="var(--a1)"/><path d="M10 24h16" stroke="var(--panel)" stroke-width="2"/></symbol>
+    <symbol id="m-soporte" viewBox="0 0 64 64"><rect x="8" y="38" width="48" height="20" rx="3" fill="var(--fg)"/><path d="M14 38V30h36v8" fill="none" stroke="var(--a1)" stroke-width="3"/><g stroke="var(--line)"><circle cx="22" cy="20" r="9" fill="var(--fil1)"/><circle cx="42" cy="20" r="9" fill="var(--fil3)"/></g></symbol>
+    <symbol id="m-figura" viewBox="0 0 64 64"><circle cx="32" cy="16" r="10" fill="var(--fil1)" stroke="var(--line)" stroke-width="1.5"/><circle cx="28" cy="15" r="1.8" fill="var(--fil4)"/><circle cx="36" cy="15" r="1.8" fill="var(--fil4)"/><path d="M18 52c0-14 6-24 14-24s14 10 14 24z" fill="var(--fil3)"/><path d="M22 44h20" stroke="var(--fil2)" stroke-width="4"/><rect x="14" y="52" width="36" height="6" rx="2" fill="var(--fil4)"/></symbol>
+  </defs>
+</svg>
+
+<header class="bar">
+  <div class="bar-in">
+    <a class="brand" href="#inicio"><i></i>Tu A1 Combo</a>
+    <nav class="nav" aria-label="Capítulos">
+      <a href="#elegir"><b>1</b><span>Elegir</span></a>
+      <a href="#comprar"><b>2</b><span>Comprar</span></a>
+      <a href="#recibirla"><b>3</b><span>Al recibirla</span></a>
+    </nav>
+    <span class="layer" id="layer">capa 0/120</span>
+    <button class="toggle" id="themeBtn" type="button">◐ Tema</button>
+  </div>
+  <div class="progress" aria-hidden="true"><span id="prog"></span></div>
+</header>
+
+<main class="wrap">
+  <div class="hero" id="inicio">
+    <div class="hero-txt">
+      <span class="eyebrow">Bambu Lab · Black Friday · noviembre 2026</span>
+      <h1>Tu primera impresora 3D: la <span class="c-a1">A1 Combo</span></h1>
+      <p>Todo lo que necesitas para empezar, en orden: <b>por qué la A1 Combo</b>, dónde comprarla más barata, qué filamento y accesorios pedir, y qué hacer cuando llegue.</p>
+      <div class="stats">
+        <div class="stat hot"><b data-count="339">339</b><small>€ en la tienda oficial</small></div>
+        <div class="stat"><b data-count="256">256</b><small>mm por lado</small></div>
+        <div class="stat"><b data-count="4">4</b><small>colores con el AMS lite</small></div>
+        <div class="stat"><b>≈ 440</b><small>€ con filamento y accesorios</small></div>
+      </div>
+      <div class="route">
+        <a href="#elegir"><b>1</b>Elegir</a>
+        <a href="#comprar"><b>2</b>Comprar</a>
+        <a href="#recibirla"><b>3</b>Al recibirla</a>
+        <a href="#h-models" class="alt"><b>★</b>Qué imprimir primero</a>
+        <a href="#h-calc" class="alt"><b>€</b>Calcula tu pedido</a>
+      </div>
+    </div>
+    <div class="printer" aria-hidden="true">
+      <svg viewBox="0 0 320 280" id="printSvg">
+                <g id="amsDots"></g>
+        <text x="16" y="18" font-family="IBM Plex Mono, monospace" font-size="10" fill="var(--muted)">AMS LITE</text>
+        <g id="layers"></g>
+        <rect x="40" y="246" width="240" height="10" rx="3" fill="var(--fg)" opacity=".85"/>
+        <rect x="56" y="256" width="208" height="14" rx="2" fill="var(--soft)"/>
+        <g class="nozzle"><g class="nozzle-x" id="nozzle"></g></g>
+      </svg>
+    </div>
+  </div>
+
+  <div class="chapter" id="elegir">
+    <header class="ch-head"><span class="ch-num">1</span><div><h2>Elegir</h2><p>Las seis impresoras de Bambu Lab frente a frente, si te cabe lo que quieres imprimir, qué ganas subiendo de gama y cuál te conviene.</p></div></header>
+    <section aria-labelledby="h-dec">
+      <div class="sec-head"><span class="eyebrow">La decisión</span><h3 id="h-dec">Las seis impresoras de Bambu Lab que tienen sentido</h3></div>
+      <p>Todas calibran solas, imprimen a mucha velocidad y usan la misma app. Precio Combo (con AMS para 4 colores) de Black Friday, con el de hace unas semanas tachado. <b>Para empezar con PLA y multicolor, la A1 Combo es la que más da por su precio.</b></p>
+      <div class="pks">
+        <article class="pk feat">
+          <span class="tag c-a1">La elegida</span>
+          <svg class="pimg" viewBox="0 0 270 120" aria-hidden="true"><use href="#i-a1" x="0" y="0" width="160" height="120"/><use href="#i-amslite" x="168" y="0" width="100" height="120"/></svg>
+          <h4>A1 Combo</h4>
+          <div class="pk-price"><b>339 €</b><s>369 €</s><small>sin AMS: 239 €</small></div>
+          <ul><li>256 mm por lado y 4 colores con el AMS lite</li><li>Cama hasta 100 °C: PLA y PETG sin problema</li><li>La mejor relación precio y lo que hace</li></ul>
+          <a class="store" href="https://eu.store.bambulab.com/es/products/a1" target="_blank" rel="noopener">Ver en la tienda oficial →</a>
+        </article>
+        <article class="pk">
+          <span class="tag c-mini">La más barata</span>
+          <svg class="pimg" viewBox="0 0 270 120" aria-hidden="true"><use href="#i-mini" x="0" y="0" width="160" height="120"/><use href="#i-amslite" x="168" y="0" width="100" height="120"/></svg>
+          <h4>A1 mini Combo</h4>
+          <div class="pk-price"><b>279 €</b><s>299 €</s><small>sin AMS: 179 €</small></div>
+          <ul><li>Ocupa poco: 35 × 32 cm</li><li>Solo 180 mm por lado</li><li>Cama hasta 80 °C: el PETG va justo</li></ul>
+          <a class="store" href="https://eu.store.bambulab.com/es/products/a1-mini" target="_blank" rel="noopener">Ver en la tienda oficial →</a>
+        </article>
+        <article class="pk">
+          <span class="tag ">La grande</span>
+          <svg class="pimg" viewBox="0 0 270 120" aria-hidden="true"><use href="#i-a2l" x="0" y="0" width="160" height="120"/><use href="#i-amslite" x="168" y="0" width="100" height="120"/></svg>
+          <h4>A2L Combo</h4>
+          <div class="pk-price"><b>449 €</b><s>489 €</s><small>sin AMS: 349 €</small></div>
+          <ul><li>330 × 320 × 325 mm: el doble de volumen que la A1</li><li>Abierta y con cama hasta 80 °C</li><li>Admite módulos de corte y de dibujo</li></ul>
+          <a class="store" href="https://eu.store.bambulab.com/es/products/a2l" target="_blank" rel="noopener">Ver en la tienda oficial →</a>
+        </article>
+        <article class="pk">
+          <span class="tag ">Cerrada y barata</span>
+          <svg class="pimg" viewBox="0 0 270 120" aria-hidden="true"><use href="#i-box" x="0" y="0" width="160" height="120"/><use href="#i-ams" x="150" y="50" width="120" height="34"/></svg>
+          <h4>P1S Combo</h4>
+          <div class="pk-price"><b>469 €</b><s>529 €</s><small>sin AMS: 349 €</small></div>
+          <ul><li>Cerrada: ABS y ASA</li><li>Pantalla pequeña sin táctil</li><li>Actualizaciones garantizadas hasta 2028</li></ul>
+          <a class="store" href="https://eu.store.bambulab.com/es/products/p1s" target="_blank" rel="noopener">Ver en la tienda oficial →</a>
+        </article>
+        <article class="pk">
+          <span class="tag ">Cerrada y moderna</span>
+          <svg class="pimg" viewBox="0 0 270 120" aria-hidden="true"><use href="#i-p2s" x="0" y="0" width="160" height="120"/><use href="#i-ams" x="150" y="50" width="120" height="34"/></svg>
+          <h4>P2S Combo</h4>
+          <div class="pk-price"><b>599 €</b><s>699 €</s><small>sin AMS: 449 €</small></div>
+          <ul><li>Boquilla endurecida y cama a 110 °C de serie</li><li>Detección de fallos con IA y pantalla táctil de 5"</li><li>Actualizaciones garantizadas hasta 2030</li></ul>
+          <a class="store" href="https://eu.store.bambulab.com/es/products/p2s" target="_blank" rel="noopener">Ver en la tienda oficial →</a>
+        </article>
+        <article class="pk">
+          <span class="tag ">Doble boquilla</span>
+          <svg class="pimg" viewBox="0 0 270 120" aria-hidden="true"><use href="#i-x2d" x="0" y="0" width="160" height="120"/><use href="#i-ams" x="150" y="50" width="120" height="34"/></svg>
+          <h4>X2D Combo</h4>
+          <div class="pk-price"><b>749 €</b><s>849 €</s><small>sin AMS: 549 €</small></div>
+          <ul><li>Dos boquillas: soportes más fáciles y menos purga</li><li>Cama a 120 °C y filtro de aire</li><li>Para quien ya domina la impresión</li></ul>
+          <a class="store" href="https://eu.store.bambulab.com/es/products/x2d" target="_blank" rel="noopener">Ver en la tienda oficial →</a>
+        </article>
+      </div>
+    </section>
+    <section aria-labelledby="h-vs" class="vs">
+      <div class="sec-head"><span class="eyebrow">Comparativa</span><h3 id="h-vs">Todas, frente a frente</h3></div>
+      <div class="vs-tools">
+        <label class="switch"><input type="checkbox" id="soloDif"><span></span>Mostrar solo lo que cambia</label>
+        <div class="legend"><span><i class="dot d-ok"></i>mejor</span><span><i class="dot d-warn"></i>justo</span><span><i class="dot d-no"></i>peor</span></div>
+      </div>
+      <div class="tablebox">
+        <table class="big">
+          <thead><tr><th></th><th class="col-a1mini"><svg class="thumb" viewBox="0 0 160 120" aria-hidden="true"><use href="#i-mini"/></svg><span>A1 mini</span></th><th class="col-a1"><svg class="thumb" viewBox="0 0 160 120" aria-hidden="true"><use href="#i-a1"/></svg><span>A1</span></th><th class="col-a2l"><svg class="thumb" viewBox="0 0 160 120" aria-hidden="true"><use href="#i-a2l"/></svg><span>A2L</span></th><th class="col-p1s"><svg class="thumb" viewBox="0 0 160 120" aria-hidden="true"><use href="#i-box"/></svg><span>P1S</span></th><th class="col-p2s"><svg class="thumb" viewBox="0 0 160 120" aria-hidden="true"><use href="#i-p2s"/></svg><span>P2S</span></th><th class="col-x2d"><svg class="thumb" viewBox="0 0 160 120" aria-hidden="true"><use href="#i-x2d"/></svg><span>X2D</span></th></tr></thead>
+          <tbody>
+            <tr><th>Precio sin AMS</th><td class="col-a1mini">179 €</td><td class="col-a1">239 €</td><td class="col-a2l">349 €</td><td class="col-p1s">349 €</td><td class="col-p2s">449 €</td><td class="col-x2d">549 €</td></tr>
+            <tr><th>Precio Combo</th><td class="col-a1mini">279 €</td><td class="col-a1">339 €</td><td class="col-a2l">449 €</td><td class="col-p1s">469 €</td><td class="col-p2s">599 €</td><td class="col-x2d">749 €</td></tr>
+            <tr><th>Volumen</th><td class="col-a1mini"><i class="dot d-no"></i>180 × 180 × 180</td><td class="col-a1"><i class="dot d-ok"></i>256 × 256 × 256</td><td class="col-a2l"><i class="dot d-ok"></i>330 × 320 × 325</td><td class="col-p1s"><i class="dot d-ok"></i>256 × 256 × 256</td><td class="col-p2s"><i class="dot d-ok"></i>256 × 256 × 256</td><td class="col-x2d"><i class="dot d-ok"></i>256 × 256 × 260</td></tr>
+            <tr><th>Litros</th><td class="col-a1mini"><i class="dot d-no"></i>5,8 L</td><td class="col-a1"><i class="dot d-ok"></i>16,8 L</td><td class="col-a2l"><i class="dot d-ok"></i>34,3 L</td><td class="col-p1s"><i class="dot d-ok"></i>16,8 L</td><td class="col-p2s"><i class="dot d-ok"></i>16,8 L</td><td class="col-x2d"><i class="dot d-ok"></i>17,0 L</td></tr>
+            <tr><th>Tipo</th><td class="col-a1mini">Abierta</td><td class="col-a1">Abierta</td><td class="col-a2l">Abierta</td><td class="col-p1s"><i class="dot d-ok"></i>Cerrada</td><td class="col-p2s"><i class="dot d-ok"></i>Cerrada</td><td class="col-x2d"><i class="dot d-ok"></i>Cerrada</td></tr>
+            <tr><th>Boquillas</th><td class="col-a1mini">1</td><td class="col-a1">1</td><td class="col-a2l">1</td><td class="col-p1s">1</td><td class="col-p2s">1</td><td class="col-x2d"><i class="dot d-ok"></i>2</td></tr>
+            <tr><th>Boquilla de serie</th><td class="col-a1mini"><i class="dot d-warn"></i>Inoxidable</td><td class="col-a1"><i class="dot d-warn"></i>Inoxidable</td><td class="col-a2l"><i class="dot d-warn"></i>Inoxidable</td><td class="col-p1s"><i class="dot d-warn"></i>Inoxidable</td><td class="col-p2s"><i class="dot d-ok"></i>Endurecida</td><td class="col-x2d"><i class="dot d-ok"></i>Endurecida</td></tr>
+            <tr class="same"><th>Temperatura boquilla</th><td class="col-a1mini">300 °C</td><td class="col-a1">300 °C</td><td class="col-a2l">300 °C</td><td class="col-p1s">300 °C</td><td class="col-p2s">300 °C</td><td class="col-x2d">300 °C</td></tr>
+            <tr><th>Cama hasta</th><td class="col-a1mini"><i class="dot d-warn"></i>80 °C</td><td class="col-a1"><i class="dot d-ok"></i>100 °C</td><td class="col-a2l"><i class="dot d-warn"></i>80 °C</td><td class="col-p1s"><i class="dot d-ok"></i>100 °C</td><td class="col-p2s"><i class="dot d-ok"></i>110 °C</td><td class="col-x2d"><i class="dot d-ok"></i>120 °C</td></tr>
+            <tr class="same"><th>PLA, PETG, TPU</th><td class="col-a1mini"><i class="dot d-ok"></i>Sí</td><td class="col-a1"><i class="dot d-ok"></i>Sí</td><td class="col-a2l"><i class="dot d-ok"></i>Sí</td><td class="col-p1s"><i class="dot d-ok"></i>Sí</td><td class="col-p2s"><i class="dot d-ok"></i>Sí</td><td class="col-x2d"><i class="dot d-ok"></i>Sí</td></tr>
+            <tr><th>ABS y ASA</th><td class="col-a1mini"><i class="dot d-no"></i>No</td><td class="col-a1"><i class="dot d-no"></i>No</td><td class="col-a2l"><i class="dot d-no"></i>No</td><td class="col-p1s"><i class="dot d-ok"></i>Sí*</td><td class="col-p2s"><i class="dot d-ok"></i>Sí</td><td class="col-x2d"><i class="dot d-ok"></i>Sí</td></tr>
+            <tr><th>Fibra de carbono</th><td class="col-a1mini"><i class="dot d-warn"></i>Con boquilla endurecida</td><td class="col-a1"><i class="dot d-warn"></i>Con boquilla endurecida</td><td class="col-a2l"><i class="dot d-warn"></i>Con boquilla endurecida</td><td class="col-p1s"><i class="dot d-warn"></i>Con boquilla endurecida</td><td class="col-p2s"><i class="dot d-ok"></i>De serie</td><td class="col-x2d"><i class="dot d-ok"></i>De serie</td></tr>
+            <tr><th>Secado de filamento</th><td class="col-a1mini"><i class="dot d-warn"></i>Con AMS 2 Pro/HT</td><td class="col-a1"><i class="dot d-warn"></i>Con AMS 2 Pro/HT</td><td class="col-a2l"><i class="dot d-warn"></i>Con AMS 2 Pro/HT</td><td class="col-p1s"><i class="dot d-ok"></i>Compatible</td><td class="col-p2s"><i class="dot d-ok"></i>Compatible</td><td class="col-x2d"><i class="dot d-ok"></i>Compatible</td></tr>
+            <tr><th>Filtro de aire</th><td class="col-a1mini"><i class="dot d-no"></i>No</td><td class="col-a1"><i class="dot d-no"></i>No</td><td class="col-a2l"><i class="dot d-no"></i>No</td><td class="col-p1s"><i class="dot d-ok"></i>Carbón activo</td><td class="col-p2s"><i class="dot d-ok"></i>Carbón activo</td><td class="col-x2d"><i class="dot d-ok"></i>H12 + carbón</td></tr>
+            <tr><th>Cámara</th><td class="col-a1mini"><i class="dot d-warn"></i>Básica</td><td class="col-a1"><i class="dot d-warn"></i>Básica</td><td class="col-a2l"><i class="dot d-warn"></i>Básica</td><td class="col-p1s"><i class="dot d-warn"></i>Básica (720p)</td><td class="col-p2s"><i class="dot d-ok"></i>1080p en vivo</td><td class="col-x2d"><i class="dot d-ok"></i>1080p + cabezal</td></tr>
+            <tr><th>Pantalla</th><td class="col-a1mini"><i class="dot d-warn"></i>2,4" táctil</td><td class="col-a1"><i class="dot d-ok"></i>3,5" táctil</td><td class="col-a2l"><i class="dot d-ok"></i>3,5" táctil</td><td class="col-p1s"><i class="dot d-no"></i>2,7" sin táctil</td><td class="col-p2s"><i class="dot d-ok"></i>5" táctil</td><td class="col-x2d"><i class="dot d-ok"></i>5" táctil</td></tr>
+            <tr><th>Detección de fallos con IA</th><td class="col-a1mini"><i class="dot d-no"></i>No</td><td class="col-a1"><i class="dot d-no"></i>No</td><td class="col-a2l"><i class="dot d-no"></i>No</td><td class="col-p1s"><i class="dot d-no"></i>No</td><td class="col-p2s"><i class="dot d-ok"></i>Sí</td><td class="col-x2d"><i class="dot d-ok"></i>Sí</td></tr>
+            <tr><th>Detección de enredos</th><td class="col-a1mini"><i class="dot d-ok"></i>Sí</td><td class="col-a1"><i class="dot d-ok"></i>Sí</td><td class="col-a2l"><i class="dot d-ok"></i>Sí</td><td class="col-p1s"><i class="dot d-no"></i>No</td><td class="col-p2s"><i class="dot d-ok"></i>Sí</td><td class="col-x2d"><i class="dot d-ok"></i>Sí</td></tr>
+            <tr><th>Actualizaciones hasta</th><td class="col-a1mini"><i class="dot d-warn"></i>sep 2028</td><td class="col-a1"><i class="dot d-warn"></i>dic 2028</td><td class="col-a2l"><i class="dot d-ok"></i>jun 2031</td><td class="col-p1s"><i class="dot d-warn"></i>jul 2028</td><td class="col-p2s"><i class="dot d-ok"></i>oct 2030</td><td class="col-x2d"><i class="dot d-ok"></i>abr 2031</td></tr>
+            <tr><th>Extras</th><td class="col-a1mini">—</td><td class="col-a1">—</td><td class="col-a2l">Corte y dibujo</td><td class="col-p1s">—</td><td class="col-p2s">—</td><td class="col-x2d">—</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="note">Datos de la <a href="https://bambulab.com/es/compare" target="_blank" rel="noopener">comparativa oficial de Bambu Lab</a> y precios de la tienda oficial a 28 de noviembre de 2026. * Bambu indica el ABS y el ASA en la P1S "con boquilla de acero endurecido". Las seis imprimen igual de bien en PLA: las diferencias están en materiales, tamaño y comodidad.</p>
+    </section>
+    <section aria-labelledby="h-vol">
+      <div class="sec-head"><span class="eyebrow">Tamaño a escala</span><h3 id="h-vol">¿Te cabe la pieza?</h3></div>
+      <p>Las camas dibujadas a la misma escala. Mueve los deslizadores o elige un ejemplo y mira en qué impresoras cabe. La Ender 3 sale como referencia: es la impresora barata más común.</p>
+      <div class="vol">
+        <div style="display:grid;gap:12px;min-width:0">
+          <div class="svgbox">
+            <svg viewBox="0 0 604 350" role="img" aria-label="Camas de las impresoras a escala, vistas desde arriba y de lado">
+              <text x="10" y="14" font-family="IBM Plex Mono, monospace" font-size="11" fill="var(--muted)">VISTA DESDE ARRIBA (X × Y)</text>
+              <rect x="10" y="48.4" width="290.4" height="281.6" rx="3" fill="var(--a2l-soft)" stroke="var(--a2l)" stroke-width="2"/>
+              <rect x="10" y="104.7" width="225.3" height="225.3" rx="3" fill="var(--a1-soft)" stroke="var(--a1)" stroke-width="2"/>
+              <rect x="10" y="136.4" width="193.6" height="193.6" rx="3" fill="none" stroke="var(--ender)" stroke-width="1.5" stroke-dasharray="6 4"/>
+              <rect x="10" y="171.6" width="158.4" height="158.4" rx="3" fill="var(--mini-soft)" stroke="var(--mini)" stroke-width="2"/>
+              <rect id="pTop" x="14" y="276.0" width="50" height="50" fill="var(--fg)" fill-opacity=".8" rx="2"/>
+              <text x="330" y="14" font-family="IBM Plex Mono, monospace" font-size="11" fill="var(--muted)">ALTURA (Z)</text>
+              <rect x="330" y="171.6" width="34" height="158.4" rx="3" fill="var(--mini-soft)" stroke="var(--mini)" stroke-width="2"/>
+              <text x="347.0" y="165.6" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10.5" fill="var(--mini)">180</text>
+              <rect x="376" y="110.0" width="34" height="220.0" rx="3" fill="none" stroke="var(--ender)" stroke-width="1.5" stroke-dasharray="6 4"/>
+              <text x="393.0" y="104.0" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10.5" fill="var(--ender)">250</text>
+              <rect x="422" y="104.7" width="34" height="225.3" rx="3" fill="var(--a1-soft)" stroke="var(--a1)" stroke-width="2"/>
+              <text x="439.0" y="98.7" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10.5" fill="var(--a1)">256</text>
+              <rect x="468" y="101.2" width="34" height="228.8" rx="3" fill="var(--a1-soft)" stroke="var(--a1)" stroke-width="2"/>
+              <text x="485.0" y="95.2" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10.5" fill="var(--a1)">260</text>
+              <rect x="514" y="44.0" width="34" height="286.0" rx="3" fill="var(--a2l-soft)" stroke="var(--a2l)" stroke-width="2"/>
+              <text x="531.0" y="38.0" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10.5" fill="var(--a2l)">325</text>
+              <rect id="pSide" x="560" y="286.0" width="34" height="44.0" fill="var(--fg)" fill-opacity=".8" rx="2"/>
+              <text x="577.0" y="346" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10" fill="var(--muted)">pieza</text><text x="347" y="346" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10" fill="var(--muted)">mini</text><text x="393" y="346" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10" fill="var(--muted)">Ender</text><text x="439" y="346" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10" fill="var(--muted)">A1·P</text><text x="485" y="346" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10" fill="var(--muted)">X2D</text><text x="531" y="346" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10" fill="var(--muted)">A2L</text>
+              <line x1="326" y1="330" x2="598" y2="330" stroke="var(--muted)"/>
+            </svg>
+          </div>
+          <div class="legend">
+            <span><i class="sw" style="border-color:var(--mini);background:var(--mini-soft)"></i>A1 mini · 180</span>
+            <span><i class="sw" style="border-color:var(--ender);border-style:dashed"></i>Ender 3 · 220 × 220 × 250</span>
+            <span><i class="sw" style="border-color:var(--a1);background:var(--a1-soft)"></i>A1, P1S, P2S y X2D · 256</span>
+            <span><i class="sw" style="border-color:var(--a2l);background:var(--a2l-soft)"></i>A2L · 330 × 320 × 325</span>
+            <span><i class="sw" style="border-color:var(--fg);background:var(--fg)"></i>Tu pieza</span>
+          </div>
+        </div>
+        <div class="controls">
+          <div class="presets" id="presets">
+            <button type="button" data-d="60,60,150">Figura 15 cm</button>
+            <button type="button" data-d="110,95,120">Soporte de mando</button>
+            <button type="button" data-d="138,209,50" aria-pressed="true">Maqueta F-16 1:72</button>
+            <button type="button" data-d="200,200,180">Maceta Ø20 cm</button>
+            <button type="button" data-d="234,190,55">Maqueta Spitfire 1:48</button>
+            <button type="button" data-d="240,290,280">Casco de cosplay</button>
+          </div>
+          <div class="slider"><label for="sx">X</label><input id="sx" type="range" min="10" max="340" value="138"><output id="ox">138 mm</output></div>
+          <div class="slider"><label for="sy">Y</label><input id="sy" type="range" min="10" max="340" value="209"><output id="oy">209 mm</output></div>
+          <div class="slider"><label for="sz">Z</label><input id="sz" type="range" min="5" max="340" value="50"><output id="oz">50 mm</output></div>
+          <div class="fits" id="fits"></div>
+          <div class="litros" aria-label="Volumen de impresión en litros">
+            <span class="eyebrow">Volumen en litros</span>
+            <div class="lt"><span>A1 mini</span><i style="--w:17%;--c:var(--mini)"></i><b>5,8</b></div>
+            <div class="lt"><span>Ender 3</span><i style="--w:35.3%;--c:var(--ender)"></i><b>12,1</b></div>
+            <div class="lt"><span>A1 · P1S · P2S</span><i style="--w:48.9%;--c:var(--a1)"></i><b>16,8</b></div>
+            <div class="lt"><span>X2D</span><i style="--w:49.6%;--c:var(--a1)"></i><b>17,0</b></div>
+            <div class="lt"><span>A2L</span><i style="--w:100%;--c:var(--a2l)"></i><b>34,3</b></div>
+          </div>
+          <p class="note">La pieza se puede girar sobre la cama. Si la cortas en partes, cabe en cualquiera.</p>
+        </div>
+      </div>
+    </section>
+    <section aria-labelledby="h-up">
+      <div class="sec-head"><span class="eyebrow">Un escalón más</span><h3 id="h-up">¿Y si quiero un modelo superior?</h3></div>
+      <p>Lo que pagas de más (o de menos) respecto a la A1 Combo, y lo que ganas a cambio. <b>Para PLA y multicolor, la A1 saca piezas igual de buenas</b>: lo que cambia es qué materiales puedes usar, el tamaño y la comodidad.</p>
+      <div class="gains">
+        <div class="gr">
+          <svg class="thumb" viewBox="0 0 160 120" aria-hidden="true"><use href="#i-mini"/></svg>
+          <div class="gr-main"><div class="gr-top"><b>A1 mini Combo</b><span class="mono">279 € · −60 €</span></div>
+          <div class="gr-bar"><i style="--w:37.2%"></i></div>
+          <small>Pierdes: 180 mm y cama a 80 °C. Ganas: ocupa menos.</small></div>
+        </div>
+        <div class="gr me">
+          <svg class="thumb" viewBox="0 0 160 120" aria-hidden="true"><use href="#i-a1"/></svg>
+          <div class="gr-main"><div class="gr-top"><b>A1 Combo</b><span class="mono">339 €</span></div>
+          <div class="gr-bar"><i style="--w:45.3%"></i></div>
+          <small>La referencia.</small></div>
+        </div>
+        <div class="gr">
+          <svg class="thumb" viewBox="0 0 160 120" aria-hidden="true"><use href="#i-a2l"/></svg>
+          <div class="gr-main"><div class="gr-top"><b>A2L Combo</b><span class="mono">449 € · +110 €</span></div>
+          <div class="gr-bar"><i style="--w:59.9%"></i></div>
+          <small>Ganas: el doble de volumen y módulos de corte y dibujo. Pierdes: cama a 80 °C.</small></div>
+        </div>
+        <div class="gr">
+          <svg class="thumb" viewBox="0 0 160 120" aria-hidden="true"><use href="#i-box"/></svg>
+          <div class="gr-main"><div class="gr-top"><b>P1S Combo</b><span class="mono">469 € · +130 €</span></div>
+          <div class="gr-bar"><i style="--w:62.6%"></i></div>
+          <small>Ganas: cerrada (ABS/ASA), filtro, AMS cerrado. Pierdes: pantalla sin táctil y soporte hasta 2028.</small></div>
+        </div>
+        <div class="gr">
+          <svg class="thumb" viewBox="0 0 160 120" aria-hidden="true"><use href="#i-p2s"/></svg>
+          <div class="gr-main"><div class="gr-top"><b>P2S Combo</b><span class="mono">599 € · +260 €</span></div>
+          <div class="gr-bar"><i style="--w:80.0%"></i></div>
+          <small>Ganas: cerrada, boquilla endurecida, IA, pantalla de 5", soporte hasta 2030.</small></div>
+        </div>
+        <div class="gr">
+          <svg class="thumb" viewBox="0 0 160 120" aria-hidden="true"><use href="#i-x2d"/></svg>
+          <div class="gr-main"><div class="gr-top"><b>X2D Combo</b><span class="mono">749 € · +410 €</span></div>
+          <div class="gr-bar"><i style="--w:100.0%"></i></div>
+          <small>Ganas: dos boquillas, cama a 120 °C, cámara del cabezal y soporte hasta 2031.</small></div>
+        </div>
+      </div>
+
+      <div class="chooser" id="chooser">
+        <div class="ch-q">
+          <span class="eyebrow">¿Cuál te conviene? Responde y te lo digo</span>
+          <fieldset><legend>Qué vas a imprimir</legend><div class="seg">
+            <label><input type="radio" name="q-mat" value="pla" checked><span>PLA y PETG</span></label>
+            <label><input type="radio" name="q-mat" value="abs"><span>También ABS/ASA o piezas para el coche</span></label>
+            <label><input type="radio" name="q-mat" value="cf"><span>Fibra de carbono o técnicos</span></label>
+          </div></fieldset>
+          <fieldset><legend>Tamaño de las piezas</legend><div class="seg">
+            <label><input type="radio" name="q-tam" value="s"><span>Hasta 18 cm</span></label>
+            <label><input type="radio" name="q-tam" value="m" checked><span>Hasta 25 cm</span></label>
+            <label><input type="radio" name="q-tam" value="l"><span>Más de 25 cm</span></label>
+          </div></fieldset>
+          <fieldset><legend>Colores</legend><div class="seg">
+            <label><input type="radio" name="q-col" value="multi" checked><span>Multicolor</span></label>
+            <label><input type="radio" name="q-col" value="uno"><span>Me basta uno</span></label>
+          </div></fieldset>
+          <fieldset><legend>Presupuesto máximo: <output id="q-pres-o">400 €</output></legend>
+            <input type="range" id="q-pres" min="150" max="800" step="10" value="400">
+          </fieldset>
+        </div>
+        <div class="ch-a" aria-live="polite">
+          <svg class="pimg" id="chImg" viewBox="0 0 270 120" aria-hidden="true"><use id="chP" href="#i-a1" x="0" y="0" width="160" height="120"/><use id="chA" href="#i-amslite" x="168" y="0" width="100" height="120"/></svg>
+          <span class="eyebrow">Te recomiendo</span>
+          <b id="chName">A1 Combo</b>
+          <span class="mono" id="chPrice">339 €</span>
+          <p id="chWhy">Cumple todo lo que pides y es la más barata que lo hace.</p>
+          <a class="store" id="chLink" href="https://eu.store.bambulab.com/es/products/a1" target="_blank" rel="noopener">Ver en la tienda oficial →</a>
+        </div>
+      </div>
+
+      <div class="care">
+        <div class="card-c">
+          <h4>Lo que ganas con una cerrada (P1S o P2S)</h4>
+          <ul class="checks">
+            <li><div>ABS y ASA <span>aguantan el sol y el calor del coche mejor que el PETG. En una abierta se agrietan.</span></div></li>
+            <li><div>La cama no se mueve adelante y atrás <span>Hay menos vibración en la mesa y no hace falta dejar espacio detrás.</span></div></li>
+            <li><div>El AMS es cerrado <span>Protege el filamento del polvo y la humedad. El AMS lite lleva las bobinas al aire.</span></div></li>
+            <li><div>Admite varios AMS <span>para tener más de 4 colores.</span></div></li>
+          </ul>
+        </div>
+        <div class="card-c">
+          <h4>Lo que no ganas</h4>
+          <ul class="checks dont">
+            <li><div>Calidad con PLA <span>Para PLA y multicolor, la A1 imprime igual de bien.</span></div></li>
+            <li><div>Tamaño <span>Las tres tienen 256 mm (solo la A2L es más grande).</span></div></li>
+            <li><div>Silencio <span>Las cerradas no son más silenciosas: la P1S hace bastante ruido con los ventiladores.</span></div></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="verdict">
+        <div class="card-c"><h4>Sobre todo PLA, figuras y cosas de casa</h4><p class="note">Quédate con la <b class="c-a1">A1 Combo</b>. Los 130 € de diferencia te dan para unas 12 bobinas.</p></div>
+        <div class="card-c"><h4>Piezas para el coche, para fuera o cualquier material</h4><p class="note">La <b class="c-a1">P1S Combo por 469 €</b> es la mejor relación calidad-precio.</p></div>
+        <div class="card-c"><h4>Si te estiras a 599 €</h4><p class="note">La <b class="c-a1">P2S Combo</b> es la más moderna y la que va a tener soporte durante más tiempo. La P1S es de 2022.</p></div>
+        <div class="card-c"><h4>Piezas grandes (cascos, cosplay)</h4><p class="note">Solo entonces, la <b>A2L Combo</b> por 449 €.</p></div>
+      </div>
+      <p class="note">El recomendador solo usa los datos de esta página: tómalo como una orientación.</p>
+    </section>
+  </div>
+
+  <div class="chapter" id="comprar">
+    <header class="ch-head"><span class="ch-num">2</span><div><h2>Comprar</h2><p>Dónde sale más barata, cómo pagar lo mínimo, el filamento, los accesorios y cuánto te va a costar todo.</p></div></header>
+    <section aria-labelledby="h-tiendas" class="shops">
+      <div class="sec-head"><span class="eyebrow">Precio en la tienda oficial</span><h3 id="h-tiendas">Cuánto cuesta cada una en Bambu Lab</h3></div>
+      <p>Compra en la tienda oficial de Bambu Lab: es la más barata en todos los modelos y tiene la garantía directa de la marca. Precios de Black Friday, con el más bajo de los últimos 30 días tachado.</p>
+      <div class="tablebox up">
+        <table>
+          <thead><tr><th>Impresora</th><th>Sin AMS</th><th>Antes</th><th>Combo</th><th>Antes</th><th>Ahorro Combo</th></tr></thead>
+          <tbody>
+            <tr><td><div class="cell"><svg class="thumb" viewBox="0 0 160 120" aria-hidden="true"><use href="#i-mini"/></svg><div><b><a href="https://eu.store.bambulab.com/es/products/a1-mini" target="_blank" rel="noopener">A1 mini</a></b></div></div></td><td class="n">179 €</td><td class="n"><s>189 €</s></td><td class="n"><b>279 €</b></td><td class="n"><s>299 €</s></td><td class="n save">−20 €</td></tr>
+            <tr class="mine"><td><div class="cell"><svg class="thumb" viewBox="0 0 160 120" aria-hidden="true"><use href="#i-a1"/></svg><div><b><a href="https://eu.store.bambulab.com/es/products/a1" target="_blank" rel="noopener">A1</a></b></div></div></td><td class="n">239 €</td><td class="n"><s>259 €</s></td><td class="n"><b>339 €</b></td><td class="n"><s>369 €</s></td><td class="n save">−30 €</td></tr>
+            <tr><td><div class="cell"><svg class="thumb" viewBox="0 0 160 120" aria-hidden="true"><use href="#i-a2l"/></svg><div><b><a href="https://eu.store.bambulab.com/es/products/a2l" target="_blank" rel="noopener">A2L</a></b></div></div></td><td class="n">349 €</td><td class="n"><s>379 €</s></td><td class="n"><b>449 €</b></td><td class="n"><s>489 €</s></td><td class="n save">−40 €</td></tr>
+            <tr><td><div class="cell"><svg class="thumb" viewBox="0 0 160 120" aria-hidden="true"><use href="#i-box"/></svg><div><b><a href="https://eu.store.bambulab.com/es/products/p1s" target="_blank" rel="noopener">P1S</a></b></div></div></td><td class="n">349 €</td><td class="n"><s>379 €</s></td><td class="n"><b>469 €</b></td><td class="n"><s>529 €</s></td><td class="n save">−60 €</td></tr>
+            <tr><td><div class="cell"><svg class="thumb" viewBox="0 0 160 120" aria-hidden="true"><use href="#i-box"/></svg><div><a href="https://eu.store.bambulab.com/es/products/p1s" target="_blank" rel="noopener">P1S con AMS 2 Pro</a></div></div></td><td class="n">—</td><td class="n">—</td><td class="n"><b>499 €</b></td><td class="n"><s>549 €</s></td><td class="n save">−50 €</td></tr>
+            <tr><td><div class="cell"><svg class="thumb" viewBox="0 0 160 120" aria-hidden="true"><use href="#i-p2s"/></svg><div><b><a href="https://eu.store.bambulab.com/es/products/p2s" target="_blank" rel="noopener">P2S</a></b></div></div></td><td class="n">449 €</td><td class="n"><s>519 €</s></td><td class="n"><b>599 €</b></td><td class="n"><s>699 €</s></td><td class="n save">−100 €</td></tr>
+            <tr><td><div class="cell"><svg class="thumb" viewBox="0 0 160 120" aria-hidden="true"><use href="#i-x2d"/></svg><div><b><a href="https://eu.store.bambulab.com/es/products/x2d" target="_blank" rel="noopener">X2D</a></b></div></div></td><td class="n">549 €</td><td class="n"><s>629 €</s></td><td class="n"><b>749 €</b></td><td class="n"><s>849 €</s></td><td class="n save">−100 €</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="ship">
+        <div class="card-c"><h4>Envío</h4><p class="note">Unos 10 € por una impresora de la serie A (y 7 € por el AMS lite, que en el Combo puede sumarse). En las demás lo verás en el carrito. El filamento y los accesorios van gratis a partir de 55 €.</p></div>
+        <div class="card-c"><h4>Entrega</h4><p class="note">Sale del almacén de la UE en 1–3 días laborables una vez procesado el pedido.</p></div>
+        <div class="card-c"><h4>Devoluciones y precio</h4><p class="note">30 días para devolverla y 30 días de garantía de mejor precio: si baja, te devuelven la diferencia.</p></div>
+      </div>
+      <p class="note">No compres una impresora sin AMS pensando en añadirlo después: suelto cuesta bastante más que la diferencia con el Combo.</p>
+    </section>
+    <section aria-labelledby="h-consejos">
+      <div class="sec-head"><span class="eyebrow">Al pagar</span><h3 id="h-consejos">Para pagar lo mínimo</h3></div>
+      <div class="cols2">
+        <ul class="tips">
+          <li>Compra en <b>eu.store.bambulab.com/es</b>: es la más barata y tiene la garantía directa de Bambu.</li>
+          <li>La oferta de Black Friday de Bambu suele durar hasta el 1 de diciembre: no lo dejes para después.</li>
+          <li>El cupón de 20 € del banner solo vale para pedidos de más de 1000 € con Klarna, así que no te sirve.</li>
+        </ul>
+        <ul class="tips">
+          <li>Con la compra te dan créditos de Bambu (ahora doble), que luego sirven de descuento en filamento.</li>
+          <li>Pide algo de filamento en el mismo pedido si lo necesitas: a partir de 55 € el envío de accesorios es gratis.</li>
+          <li>Mira el total en el carrito antes de pagar: ahí aparece el envío real a tu dirección.</li>
+        </ul>
+      </div>
+    </section>
+    <section aria-labelledby="h-fil">
+      <div class="sec-head"><span class="eyebrow">Filamento</span><h3 id="h-fil">Las 4 primeras bobinas</h3></div>
+      <p class="easy"><b>Compra 4 bobinas de PLA Basic con carrete, y añádelas al carrito junto con la A1.</b> Con la impresora salen a <b>10,59 €</b> cada una, en vez de 19,99 €: unos <b>42 €</b> las cuatro. Compradas aparte, con el pack de 4 salen a unos 14,99 € con carrete (12,74 € la recarga, que no trae carrete). Antes de pagar, comprueba en el carrito que te deja elegir el color de cada una y poner 4 unidades.</p>
+
+      <div class="spools">
+        <div class="spool">
+          <svg viewBox="0 0 46 46" aria-hidden="true"><circle cx="23" cy="23" r="20" fill="#1d1f22" stroke="var(--line)" stroke-width="2"/><circle cx="23" cy="23" r="7" fill="var(--panel)" stroke="var(--line)"/></svg>
+          <h4>Negro</h4>
+          <p>Con el blanco, da el máximo contraste para letras, carteles y detalles.</p>
+        </div>
+        <div class="spool">
+          <svg viewBox="0 0 46 46" aria-hidden="true"><circle cx="23" cy="23" r="20" fill="#f4f4f1" stroke="var(--muted)" stroke-width="2"/><circle cx="23" cy="23" r="7" fill="var(--panel)" stroke="var(--muted)"/></svg>
+          <h4>Blanco</h4>
+          <p>La base de casi todo lo multicolor. También queda bien con cualquier otro color.</p>
+        </div>
+        <div class="spool">
+          <svg viewBox="0 0 46 46" aria-hidden="true"><circle cx="23" cy="23" r="20" fill="#8a8f95" stroke="var(--line)" stroke-width="2"/><circle cx="23" cy="23" r="7" fill="var(--panel)" stroke="var(--line)"/></svg>
+          <h4>Gris</h4>
+          <p>Para piezas útiles: disimula las líneas de las capas. Es el que más vas a gastar.</p>
+        </div>
+        <div class="spool">
+          <svg viewBox="0 0 46 46" aria-hidden="true"><circle cx="23" cy="23" r="20" fill="var(--a1)" stroke="var(--line)" stroke-width="2"/><circle cx="23" cy="23" r="7" fill="var(--panel)" stroke="var(--line)"/></svg>
+          <h4>Un color vivo</h4>
+          <p>Rojo, azul o naranja: el que más te guste. Le da gracia a las piezas multicolor.</p>
+        </div>
+      </div>
+
+      <div class="tablebox vs">
+        <table>
+          <thead><tr><th></th><th>PLA</th><th>PETG</th></tr></thead>
+          <tbody>
+            <tr><td>Precio con la A1</td><td>10,59 €</td><td>10,06 € (Basic y Matte)</td></tr>
+            <tr><td>Facilidad</td><td>Muy fácil: sale bien a la primera</td><td>Hace más hilos y cuesta más ajustarlo</td></tr>
+            <tr><td>Humedad</td><td>La aguanta bastante bien</td><td>La coge rápido: necesita caja con gel de sílice o secador</td></tr>
+            <tr><td>Calor</td><td>Se deforma a unos 55–60 °C</td><td>Aguanta hasta unos 70–80 °C</td></tr>
+            <tr><td>Resistencia</td><td>Rígido, pero puede partirse</td><td>Más duro y algo flexible</td></tr>
+            <tr><td>Para qué</td><td>Figuras, organizadores, llaveros, piezas de casa, multicolor</td><td>Piezas para el coche, para fuera, al sol o mecánicas</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="care">
+        <div class="card-c">
+          <h4>Por qué la tienda enseña más PETG</h4>
+          <p class="note">Al comprar la A1 aparecen dos PETG (Basic y Matte) y un solo PLA, pero solo hay 53 céntimos de diferencia por bobina. Es la oferta que tienen puesta, no una recomendación. Para aprender, el PLA es lo que menos falla.</p>
+        </div>
+        <div class="card-c">
+          <h4>Cuándo cambiar una por PETG</h4>
+          <p class="note">Si ya sabes que vas a hacer piezas para el coche o para dejar al sol, cambia el gris por un PETG negro. No mezcles PLA y PETG en la misma pieza multicolor: no se pegan bien entre sí.</p>
+        </div>
+      </div>
+
+      <ul class="checks dont">
+        <li><div>No compres la recarga (refill) la primera vez. <span>Viene sin carrete y necesitas uno reutilizable. Más adelante puedes comprar recargas y usar los carretes de estas bobinas.</span></div></li>
+        <li><div>Todavía no compres TPU, seda ni fibra de carbono. <span>El TPU es difícil de imprimir y la fibra de carbono desgasta la boquilla de serie.</span></div></li>
+      </ul>
+      <p class="note">Precios de la <a href="https://eu.store.bambulab.com/es/products/a1" target="_blank" rel="noopener">ficha de la A1</a> (filamento añadido con la impresora) y de la <a href="https://eu.store.bambulab.com/es/products/pla-basic-filament" target="_blank" rel="noopener">ficha del PLA Basic</a>, consultados el 28 de noviembre de 2026. Comprados aparte, el envío es gratis a partir de 55 €.</p>
+    </section>
+    <section aria-labelledby="h-acc">
+      <div class="sec-head"><span class="eyebrow">Accesorios</span><h3 id="h-acc">Accesorios que merecen la pena</h3></div>
+      <p>Ordenados por utilidad. Los imprescindibles son baratos y evitan la mayoría de fallos. Los modelos para imprimir están en el capítulo 3.</p>
+
+      <div class="gear-group">
+        <header><h4>Comprar desde el principio</h4><span class="prio p-1">Imprescindible</span></header>
+        <div class="gear">
+          <div class="item">
+            <svg viewBox="0 0 40 40" aria-hidden="true"><rect x="13" y="4" width="14" height="6" rx="1.5" fill="var(--muted)"/><rect x="10" y="10" width="20" height="26" rx="4" fill="none" stroke="var(--a1)" stroke-width="2.5"/><path d="M14 24h12" stroke="var(--a1)" stroke-width="2.5"/></svg>
+            <div><h4>Alcohol isopropílico 99 % <span>≈ 6–10 €</span></h4>
+            <p>Limpia la cama antes de imprimir con un paño sin pelusa. La grasa de los dedos es la causa número uno de que una pieza se despegue. De vez en cuando, lávala con agua y jabón de platos.</p></div>
+          </div>
+          <div class="item">
+            <svg viewBox="0 0 40 40" aria-hidden="true"><rect x="5" y="12" width="30" height="22" rx="3" fill="none" stroke="var(--a1)" stroke-width="2.5"/><path d="M5 18h30" stroke="var(--a1)" stroke-width="2"/><circle cx="14" cy="26" r="2" fill="var(--muted)"/><circle cx="20" cy="27" r="2" fill="var(--muted)"/><circle cx="26" cy="26" r="2" fill="var(--muted)"/></svg>
+            <div><h4>Caja hermética y gel de sílice <span>≈ 15–20 €</span></h4>
+            <p>El filamento coge humedad del aire y entonces hace hilos, burbujas y piezas frágiles. Guarda en una caja estanca con desecante las bobinas que no estén en el AMS lite.</p></div>
+          </div>
+          <div class="item">
+            <svg viewBox="0 0 40 40" aria-hidden="true"><path d="M8 34l12-14M32 34L20 20" stroke="var(--muted)" stroke-width="3" stroke-linecap="round"/><path d="M20 20l-5-14h3l2 9 2-9h3z" fill="var(--a1)"/></svg>
+            <div><h4>Alicates de corte al ras y desbarbador <span>≈ 10–15 €</span></h4>
+            <p>Sirven para quitar soportes y rebabas sin marcar la pieza, y para cortar en limpio la punta del filamento antes de meterlo en el AMS lite.</p></div>
+          </div>
+          <div class="item">
+            <svg viewBox="0 0 40 40" aria-hidden="true"><rect x="4" y="26" width="32" height="8" rx="1.5" fill="var(--muted)"/><rect x="10" y="10" width="20" height="14" rx="2" fill="none" stroke="var(--a1)" stroke-width="2.5"/><path d="M6 20h4M30 20h4" stroke="var(--a1)" stroke-width="2"/></svg>
+            <div><h4>Baldosa pesada debajo <span>≈ 5–10 €</span></h4>
+            <p>La cama de la A1 va adelante y atrás muy rápido y hace temblar la mesa. Una baldosa o losa de terrazo de una tienda de bricolaje, con unos tacos de goma, reduce el ruido y mejora el acabado. Deja unos 20 cm libres detrás para que la cama no choque.</p></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="gear-group">
+        <header><h4>Más adelante, si lo necesitas</h4><span class="prio p-3">Opcional</span></header>
+        <div class="gear tri">
+          <div class="item">
+            <svg viewBox="0 0 40 40" aria-hidden="true"><rect x="4" y="16" width="32" height="10" rx="2" fill="none" stroke="var(--muted)" stroke-width="2.5"/><path d="M4 21h32" stroke="var(--muted)" stroke-dasharray="2 3"/><rect x="8" y="9" width="24" height="5" rx="1.5" fill="var(--a1-soft)" stroke="var(--a1)"/></svg>
+            <div><h4>Segunda placa <span>desde ≈ 20 €</span></h4>
+            <p>La A1 ya trae una texturizada. Con otra puedes empezar la siguiente impresión sin esperar a que la primera se enfríe. Una lisa (Smooth PEI) deja la base de la pieza brillante.</p></div>
+          </div>
+          <div class="item">
+            <svg viewBox="0 0 40 40" aria-hidden="true"><path d="M13 5h14v12l-4 9h-6l-4-9z" fill="none" stroke="var(--muted)" stroke-width="2.5"/><path d="M20 26v8" stroke="var(--a1)" stroke-width="3.5" stroke-linecap="round"/></svg>
+            <div><h4>Hotend con boquilla endurecida <span>desde ≈ 11 €</span></h4>
+            <p>Solo si vas a usar filamentos abrasivos: con fibra de carbono (PLA-CF), con purpurina o fosforescentes. Esos desgastan en poco tiempo la boquilla de acero inoxidable que viene de serie. Para PLA y PETG normales no hace falta.</p></div>
+          </div>
+          <div class="item">
+            <svg viewBox="0 0 40 40" aria-hidden="true"><rect x="6" y="8" width="28" height="24" rx="4" fill="none" stroke="var(--muted)" stroke-width="2.5"/><path d="M13 18c2-4 5-4 7 0s5 4 7 0" fill="none" stroke="var(--a1)" stroke-width="2.5"/><path d="M12 26h16" stroke="var(--muted)" stroke-width="2"/></svg>
+            <div><h4>Secador de filamento <span>≈ 30–45 €</span></h4>
+            <p>Si tu casa es húmeda o vas a usar PETG o TPU, que cogen mucha humedad. Mientras tanto, puedes secar el PLA en el horno a 45–50 °C durante 4–6 horas.</p></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="sum">
+        <span>Imprescindibles: <b>≈ 36–55 €</b></span>
+        <span>Opcionales: <b>según lo que vayas a imprimir</b></span>
+      </div>
+      <p class="note">Precios orientativos. Las placas y el hotend vienen de la tienda oficial de Bambu, y los precios varían según la variante. El resto son precios habituales en Amazon o en tiendas de bricolaje. </p>
+    </section>
+    <section aria-labelledby="h-calc">
+      <div class="sec-head"><span class="eyebrow">Presupuesto</span><h3 id="h-calc">Calcula tu pedido</h3></div>
+      <p>Elige la impresora y su versión, cuántas bobinas quieres y qué accesorios, y el total se actualiza al momento. Empieza con lo que te recomiendo; prueba también los otros paquetes.</p>
+      <div class="presets2" role="group" aria-label="Paquetes de ejemplo">
+        <button type="button" data-preset="minimo" aria-pressed="false">Lo mínimo</button>
+        <button type="button" data-preset="recomendado" aria-pressed="true">Recomendado</button>
+        <button type="button" data-preset="completo" aria-pressed="false">Completo</button>
+        <button type="button" data-preset="alta" aria-pressed="false">Gama alta</button>
+      </div>
+      <div class="calc">
+        <div class="cfg">
+          <fieldset>
+            <legend>Impresora</legend>
+            <div class="printers">
+              <label class="pr"><input type="radio" name="pr" id="pr-a1mini" value="a1mini"><svg viewBox="0 0 160 120" aria-hidden="true"><use href="#i-mini"/></svg><b>A1 mini</b><small>desde 179 €</small></label>
+              <label class="pr"><input type="radio" name="pr" id="pr-a1" value="a1" checked><svg viewBox="0 0 160 120" aria-hidden="true"><use href="#i-a1"/></svg><b>A1</b><small>desde 239 €</small></label>
+              <label class="pr"><input type="radio" name="pr" id="pr-a2l" value="a2l"><svg viewBox="0 0 160 120" aria-hidden="true"><use href="#i-a2l"/></svg><b>A2L</b><small>desde 349 €</small></label>
+              <label class="pr"><input type="radio" name="pr" id="pr-p1s" value="p1s"><svg viewBox="0 0 160 120" aria-hidden="true"><use href="#i-box"/></svg><b>P1S</b><small>desde 349 €</small></label>
+              <label class="pr"><input type="radio" name="pr" id="pr-p2s" value="p2s"><svg viewBox="0 0 160 120" aria-hidden="true"><use href="#i-p2s"/></svg><b>P2S</b><small>desde 449 €</small></label>
+              <label class="pr"><input type="radio" name="pr" id="pr-x2d" value="x2d"><svg viewBox="0 0 160 120" aria-hidden="true"><use href="#i-x2d"/></svg><b>X2D</b><small>desde 549 €</small></label>
+            </div>
+            <div class="seg" role="radiogroup" aria-label="Versión">
+              <label><input type="radio" name="ver" id="ver-sin" value="sin"><span>Sin AMS · 1 color</span></label>
+              <label><input type="radio" name="ver" id="ver-combo" value="combo" checked><span>Combo · 4 colores</span></label>
+              <label><input type="radio" name="ver" id="ver-pro" value="pro"><span>Combo AMS 2 Pro</span></label>
+            </div>
+          </fieldset>
+
+          <fieldset>
+            <legend>Filamento</legend>
+            <div class="fil">
+              <div class="filrow">
+                <svg viewBox="0 0 64 64" aria-hidden="true" style="color:var(--fil3)"><use href="#i-spool"/></svg>
+                <div><b>PLA Basic</b><small id="pu-pla">10,59 € / bobina</small></div>
+                <div class="step"><button type="button" data-step="pla" data-d="-1" aria-label="Una bobina de PLA menos">−</button><output id="n-pla">4</output><button type="button" data-step="pla" data-d="1" aria-label="Una bobina de PLA más">+</button></div>
+              </div>
+              <div class="filrow">
+                <svg viewBox="0 0 64 64" aria-hidden="true" style="color:var(--fil4)"><use href="#i-spool"/></svg>
+                <div><b>PETG Basic</b><small id="pu-petg">10,06 € / bobina</small></div>
+                <div class="step"><button type="button" data-step="petg" data-d="-1" aria-label="Una bobina de PETG menos">−</button><output id="n-petg">0</output><button type="button" data-step="petg" data-d="1" aria-label="Una bobina de PETG más">+</button></div>
+              </div>
+            </div>
+            <div class="seg" role="radiogroup" aria-label="Cómo comprar el filamento">
+              <label><input type="radio" name="modo" id="modo-con" value="con" checked><span>Junto con la impresora</span></label>
+              <label><input type="radio" name="modo" id="modo-aparte" value="aparte"><span>Aparte (pack por cantidad)</span></label>
+            </div>
+            <div class="seg" role="radiogroup" aria-label="Formato de la bobina">
+              <label><input type="radio" name="fmt" id="fmt-carrete" value="carrete" checked><span>Con carrete</span></label>
+              <label><input type="radio" name="fmt" id="fmt-recarga" value="recarga"><span>Recarga (sin carrete)</span></label>
+            </div>
+          </fieldset>
+
+          <fieldset>
+            <legend>Accesorios</legend>
+            <div class="accs">
+              <label class="acc"><input type="checkbox" id="x-alc" data-p="8" data-n="Alcohol isopropílico"><svg viewBox="0 0 40 40" aria-hidden="true"><use href="#a-alc"/></svg><span>Alcohol isopropílico</span><em>≈ 8 €</em></label>
+              <label class="acc"><input type="checkbox" id="x-caja" data-p="18" data-n="Caja hermética y gel de sílice"><svg viewBox="0 0 40 40" aria-hidden="true"><use href="#a-caja"/></svg><span>Caja hermética y gel de sílice</span><em>≈ 18 €</em></label>
+              <label class="acc"><input type="checkbox" id="x-ali" data-p="12" data-n="Alicates y desbarbador"><svg viewBox="0 0 40 40" aria-hidden="true"><use href="#a-ali"/></svg><span>Alicates y desbarbador</span><em>≈ 12 €</em></label>
+              <label class="acc"><input type="checkbox" id="x-bal" data-p="8" data-n="Baldosa con tacos de goma"><svg viewBox="0 0 40 40" aria-hidden="true"><use href="#a-bal"/></svg><span>Baldosa con tacos de goma</span><em>≈ 8 €</em></label>
+              <label class="acc"><input type="checkbox" id="x-placa" data-p="20" data-n="Segunda placa"><svg viewBox="0 0 40 40" aria-hidden="true"><use href="#a-placa"/></svg><span>Segunda placa</span><em>≈ 20 €</em></label>
+              <label class="acc"><input type="checkbox" id="x-hot" data-p="11" data-n="Hotend con boquilla endurecida"><svg viewBox="0 0 40 40" aria-hidden="true"><use href="#a-hot"/></svg><span>Hotend con boquilla endurecida</span><em>≈ 11 €</em></label>
+              <label class="acc"><input type="checkbox" id="x-sec" data-p="38" data-n="Secador de filamento"><svg viewBox="0 0 40 40" aria-hidden="true"><use href="#a-sec"/></svg><span>Secador de filamento</span><em>≈ 38 €</em></label>
+              <label class="acc"><input type="checkbox" id="x-acei" data-p="10" data-n="Aceite lubricante y pinzas"><svg viewBox="0 0 40 40" aria-hidden="true"><use href="#a-acei"/></svg><span>Aceite lubricante y pinzas</span><em>≈ 10 €</em></label>
+            </div>
+          </fieldset>
+        </div>
+
+        <aside class="calc-total" aria-live="polite">
+          <svg class="prev" viewBox="0 0 270 120" aria-hidden="true"><use id="prevP" href="#i-a1" x="0" y="0" width="160" height="120"/><use id="prevA" href="#i-amslite" x="168" y="0" width="100" height="120"/></svg>
+          <span class="eyebrow" id="calcName">A1 Combo</span>
+          <b id="calcTotal">437 €</b>
+          <div class="stack" id="stack"><span class="s1"></span><span class="s2"></span><span class="s3"></span><span class="s4"></span></div>
+          <ul class="lines" id="lines"></ul>
+          <p class="calc-msg" id="calcMsg"></p>
+          <p class="note">Impresoras y filamento: tienda oficial, 28 de noviembre de 2026. El envío es aproximado. Los accesorios no son de Bambu y su precio depende de la tienda.</p>
+        </aside>
+      </div>
+    </section>
+  </div>
+
+  <div class="chapter" id="recibirla">
+    <header class="ch-head"><span class="ch-num">3</span><div><h2>Al recibirla</h2><p>Dónde ponerla, puesta en marcha y mantenimiento, tu primera semana, los ajustes que importan, qué imprimir, cuánto cuesta cada pieza y qué hacer si algo falla.</p></div></header>
+    <section aria-labelledby="h-sitio">
+      <div class="sec-head"><span class="eyebrow">Antes de enchufarla</span><h3 id="h-sitio">Dónde ponerla y seguridad</h3></div>
+      <div class="tips4">
+        <div class="tip"><svg viewBox="0 0 40 40" aria-hidden="true"><rect x="4" y="26" width="32" height="8" rx="1.5" fill="var(--muted)"/><rect x="10" y="10" width="20" height="14" rx="2" fill="var(--a1-soft)" stroke="var(--a1)" stroke-width="2.5"/></svg><h4>Mesa firme</h4><p>La cama de la A1 se mueve rápido y hace vibrar la mesa. Ponla sobre una mesa estable y con la baldosa debajo.</p></div>
+        <div class="tip"><svg viewBox="0 0 40 40" aria-hidden="true"><rect x="6" y="12" width="20" height="16" rx="2" fill="var(--soft)" stroke="var(--muted)" stroke-width="2"/><path d="M28 20h8M32 16l4 4-4 4" fill="none" stroke="var(--a1)" stroke-width="2.5" stroke-linecap="round"/></svg><h4>20 cm libres detrás</h4><p>Para que la cama no choque con la pared y para que caiga la purga al recogedor.</p></div>
+        <div class="tip"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M8 14c6-4 18-4 24 0M11 20c4-3 14-3 18 0M15 26c2-1.5 8-1.5 10 0" fill="none" stroke="var(--mini)" stroke-width="2.5" stroke-linecap="round"/><circle cx="20" cy="31" r="2.5" fill="var(--mini)"/></svg><h4>Buen wifi</h4><p>Se controla desde la app y descarga los modelos por wifi. Si la señal llega justa, la impresión no se para, pero la app tarda en responder.</p></div>
+        <div class="tip"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="9" fill="var(--warn)" opacity=".85"/><path d="M20 4v5M20 31v5M4 20h5M31 20h5M9 9l3 3M28 28l3 3M31 9l-3 3M9 31l3-3" stroke="var(--warn)" stroke-width="2.5" stroke-linecap="round"/></svg><h4>Sin sol ni corrientes</h4><p>El sol directo y las corrientes de aire enfrían la pieza de forma desigual y pueden despegarla.</p></div>
+        <div class="tip"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M12 30V14a8 8 0 0 1 16 0v16" fill="none" stroke="var(--muted)" stroke-width="2.5"/><path d="M8 30h24" stroke="var(--muted)" stroke-width="2.5" stroke-linecap="round"/><path d="M20 20c-3 3-3 6 0 7 3-1 3-4 0-7z" fill="var(--no)"/></svg><h4>Detector de humo</h4><p>Los fallos graves son muy raros, pero calienta a 300 °C. Las primeras impresiones, no la dejes sola; después, con un detector de humo cerca, vas tranquilo.</p></div>
+        <div class="tip"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M8 26c4-10 20-10 24 0" fill="none" stroke="var(--mini)" stroke-width="2.5" stroke-linecap="round"/><path d="M14 18l-4-6M26 18l4-6M20 16V9" stroke="var(--mini)" stroke-width="2.5" stroke-linecap="round"/></svg><h4>Ventila la habitación</h4><p>El PLA apenas huele y el de Bambu tiene certificado de bajas emisiones, pero abre la ventana de vez en cuando si imprimes muchas horas.</p></div>
+        <div class="tip"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M13 5h14v12l-4 9h-6l-4-9z" fill="var(--soft)" stroke="var(--muted)" stroke-width="2.5"/><path d="M20 26v8" stroke="var(--no)" stroke-width="3.5" stroke-linecap="round"/></svg><h4>No toques la boquilla</h4><p>Llega a 300 °C y la cama a 100 °C. Espera a que se enfríen y mantén a niños y mascotas lejos mientras imprime.</p></div>
+        <div class="tip"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M10 12h20l-2 22H12z" fill="var(--soft)" stroke="var(--muted)" stroke-width="2.5"/><path d="M8 34l24-24" stroke="var(--no)" stroke-width="3" stroke-linecap="round"/></svg><h4>Nada para comida</h4><p>Bambu indica que su filamento no es de uso alimentario. Las capas además acumulan bacterias: no lo uses para vasos o platos.</p></div>
+      </div>
+    </section>
+    <section aria-labelledby="h-care">
+      <div class="sec-head"><span class="eyebrow">Uso y cuidados</span><h3 id="h-care">Antes de imprimir y mantenimiento</h3></div>
+      <p class="easy"><b>La buena noticia:</b> casi no hay que hacer nada. En impresoras baratas como la Ender 3 hay que nivelar la cama a mano con un papel y ajustar la altura de la boquilla (el Z offset). La A1 lo mide sola con un sensor en la boquilla antes de cada impresión.</p>
+
+      <div class="care">
+        <div class="card-c">
+          <header style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;align-items:baseline"><h4>Solo la primera vez</h4><span class="tickhint">toca para marcar</span></header>
+          <ol class="checks tick">
+            <li><div>Quita todas las piezas de transporte (espumas, bridas y tornillos marcados) <span>siguiendo la guía rápida de la caja. Si se queda alguna, la calibración falla o hace ruidos raros.</span></div></li>
+            <li><div>Ponla sobre la baldosa y deja unos 20 cm libres detrás <span>para la cama y para que caiga la purga.</span></div></li>
+            <li><div>Conéctala a la app Bambu Handy y actualiza el firmware <span>antes de la primera impresión.</span></div></li>
+            <li><div>Deja que haga la calibración inicial completa <span>(unos 15–20 min). No toques la mesa mientras mide las vibraciones.</span></div></li>
+            <li><div>Carga el filamento en el AMS lite con la punta cortada en diagonal <span>y dile en la pantalla o en la app qué material y color hay en cada hueco.</span></div></li>
+          </ol>
+        </div>
+
+        <div class="card-c">
+          <h4>Antes de cada impresión <span class="note">(1 minuto)</span></h4>
+          <ul class="checks tick">
+            <li><div>Placa limpia y sin tocarla con los dedos <span>por la cara de impresión. Cógela por los bordes.</span></div></li>
+            <li><div>Placa bien asentada en la cama <span>y sin restos de filamento debajo: un trocito levanta la placa y estropea la primera capa.</span></div></li>
+            <li><div>En Bambu Studio, la placa y el filamento correctos <span>(Textured PEI y el perfil de tu marca de filamento). Si no, la temperatura o la adherencia no serán las adecuadas.</span></div></li>
+            <li><div>Deja activada la casilla de nivelado de cama <span>al enviar la impresión. Solo tarda un par de minutos.</span></div></li>
+            <li><div>Mira la primera capa <span>los primeros 2–3 minutos. Si no se pega bien, cancela, limpia la placa y vuelve a probar.</span></div></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="tablebox maint">
+        <table>
+          <thead><tr><th>Cada cuánto</th><th>Qué hacer</th><th>Cómo</th><th>Registro</th></tr></thead>
+          <tbody>
+            <tr><td>Cada impresión</td><td>Vaciar el recogedor de purga</td><td>Si se llena, los restos pueden llegar a la cama.</td><td class="note">—</td></tr>
+            <tr><td>Cada semana</td><td>Lavar la placa</td><td>Con agua templada y jabón de platos, y sécala bien. El alcohol limpia, pero no quita toda la grasa.</td><td><div class="mlog" data-dias="7"><button type="button">Hecho hoy</button><small>sin registrar</small></div></td></tr>
+            <tr><td>Cada mes</td><td>Limpiar y lubricar las guías X, Y y Z</td><td>Con la impresora apagada, quita los restos con pinzas y un paño y pon unas gotas de <b>aceite</b> (no grasa). Después mueve a mano el cabezal y la cama para repartirlo.</td><td><div class="mlog" data-dias="30"><button type="button">Hecho hoy</button><small>sin registrar</small></div></td></tr>
+            <tr><td>Cada 3 meses</td><td>Engrasar los husillos del eje Z</td><td>Aquí sí va grasa. Después mueve el eje Z desde la pantalla para repartirla.</td><td><div class="mlog" data-dias="90"><button type="button">Hecho hoy</button><small>sin registrar</small></div></td></tr>
+            <tr><td>Cada ~5 bobinas</td><td>Limpiar el engranaje del extrusor</td><td>Con pinzas y aire. Si usas filamentos con fibra de carbono, cada 2 bobinas.</td><td class="note">—</td></tr>
+            <tr><td>Cuando avise</td><td>Tensar las correas</td><td>La propia impresora detecta si están flojas (aviso HMS en la pantalla) y te dice cómo hacerlo.</td><td class="note">—</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="card-c">
+        <h4>Lo que no debes hacer</h4>
+        <ul class="checks dont">
+          <li><div>Hacer el mantenimiento con la impresora encendida <span>(salvo mover el eje Z desde la pantalla). Apágala y desenchúfala.</span></div></li>
+          <li><div>Mover el cabezal o la cama a mano con la impresora encendida. <span>Los motores frenan el movimiento y puedes forzarlos.</span></div></li>
+          <li><div>Rascar la placa con una espátula metálica. <span>Flexiónala y la pieza salta sola. Si cuesta, espera a que se enfríe.</span></div></li>
+          <li><div>Poner grasa en las guías. <span>Atrapa polvo. En las guías va aceite y en los husillos, grasa.</span></div></li>
+          <li><div>Dejar el filamento al aire durante semanas. <span>Acaba en la caja con gel de sílice.</span></div></li>
+        </ul>
+      </div>
+      <p class="note">Intervalos sacados de las <a href="https://wiki.bambulab.com/en/a1-mini/maintenance/period-maintenance" target="_blank" rel="noopener">recomendaciones de mantenimiento de la wiki de Bambu Lab</a> (la wiki las enlaza para la A1 y la A1 mini). Ahí están también los vídeos de cada paso.</p>
+    </section>
+    <section aria-labelledby="h-semana">
+      <div class="sec-head"><span class="eyebrow">Plan</span><h3 id="h-semana">Tu primera semana, día a día</h3></div>
+      <p>Una propuesta para aprender poco a poco y sin gastar filamento de más. Marca los días que vayas completando.</p>
+      <ol class="week checks tick">
+        <li><div><b>Día 1 · Montaje</b><span>Desembala, quita las piezas de transporte, haz la calibración inicial e imprime el recogedor de purga.</span></div></li>
+        <li><div><b>Día 2 · Prueba</b><span>Un Benchy y una docena de clips para el filamento. Mira de cerca cómo queda cada capa.</span></div></li>
+        <li><div><b>Día 3 · Primer multicolor</b><span>Un llavero con tu nombre: colores por capas, muy poca purga.</span></div></li>
+        <li><div><b>Día 4 · Algo útil</b><span>Un soporte para el móvil o clips para los cables.</span></div></li>
+        <li><div><b>Día 5 · Bambu Studio</b><span>Abre un modelo, cambia el relleno y las paredes y prueba a añadir soportes. Mira cómo cambian el tiempo y el peso.</span></div></li>
+        <li><div><b>Día 6 · Más color</b><span>Posavasos o muestras de color de tus cuatro bobinas.</span></div></li>
+        <li><div><b>Día 7 · Algo largo y limpieza</b><span>Un dragón articulado o tus primeras cajas Gridfinity. Al terminar, lava la placa con agua y jabón.</span></div></li>
+      </ol>
+    </section>
+
+    <section aria-labelledby="h-first">
+      <div class="sec-head"><span class="eyebrow">Paso a paso</span><h3 id="h-first">Tu primera impresión</h3></div>
+      <p>Con la A1 no hace falta pasar el modelo por el ordenador. Todo se puede hacer desde el móvil con la app Bambu Handy.</p>
+      <ol class="steps">
+        <li><b>Busca un modelo en MakerWorld</b><span>Desde la app o la web. Filtra por impresora "A1" para ver solo los que tienen un perfil ya preparado.</span></li>
+        <li><b>Pulsa "Imprimir" y elige el perfil</b><span>Muchos modelos tienen varios: por ejemplo, con o sin soportes, o en una o varias piezas.</span></li>
+        <li><b>Asigna los colores</b><span>Empareja cada color del modelo con el hueco del AMS lite donde está ese filamento.</span></li>
+        <li><b>Deja marcadas las calibraciones</b><span>El nivelado de cama viene activado. Solo añade un par de minutos y evita la mayoría de fallos.</span></li>
+        <li><b>Mira la primera capa y espera</b><span>Al terminar, deja que la placa se enfríe, sácala y flexiónala: la pieza se suelta sola.</span></li>
+      </ol>
+    </section>
+    <section aria-labelledby="h-ajustes">
+      <div class="sec-head"><span class="eyebrow">Bambu Studio</span><h3 id="h-ajustes">Los ajustes que de verdad vas a tocar</h3></div>
+      <p>Los perfiles de MakerWorld ya vienen bien ajustados. Cuando quieras cambiar algo, casi siempre será uno de estos.</p>
+      <div class="sets">
+        <div class="set"><svg viewBox="0 0 64 40" aria-hidden="true"><rect x="8" y="28" width="48" height="6" rx="1" fill="var(--a1)"/><rect x="8" y="20" width="48" height="6" rx="1" fill="var(--a1)" opacity=".7"/><rect x="8" y="12" width="48" height="6" rx="1" fill="var(--a1)" opacity=".45"/></svg><h4>Altura de capa</h4><dl><dt>Normal</dt><dd>0,20 mm</dd><dt>Más detalle</dt><dd>0,12–0,16 mm</dd><dt>Más rápido</dt><dd>0,24–0,28 mm</dd></dl><p>Más fina queda más lisa, pero tarda bastante más.</p></div>
+        <div class="set"><svg viewBox="0 0 64 40" aria-hidden="true"><rect x="10" y="6" width="44" height="28" rx="3" fill="none" stroke="var(--fg)" stroke-width="3"/><path d="M14 10l36 20M14 30l36-20M32 8v24" stroke="var(--a1)" stroke-width="1.5"/></svg><h4>Relleno</h4><dl><dt>Decoración</dt><dd>10–15 %</dd><dt>Uso normal</dt><dd>15–20 %</dd><dt>Esfuerzo</dt><dd>25–40 %</dd></dl><p>Más relleno da más resistencia, pero también más peso y tiempo.</p></div>
+        <div class="set"><svg viewBox="0 0 64 40" aria-hidden="true"><rect x="10" y="6" width="44" height="28" rx="3" fill="none" stroke="var(--a1)" stroke-width="2"/><rect x="14" y="10" width="36" height="20" rx="2" fill="none" stroke="var(--a1)" stroke-width="2"/><rect x="18" y="14" width="28" height="12" rx="1" fill="none" stroke="var(--a1)" stroke-width="2"/></svg><h4>Paredes</h4><dl><dt>Por defecto</dt><dd>2</dd><dt>Piezas fuertes</dt><dd>3–4</dd></dl><p>Para que una pieza aguante, subir paredes suele servir más que subir relleno.</p></div>
+        <div class="set"><svg viewBox="0 0 64 40" aria-hidden="true"><path d="M8 10h34v8H22" fill="var(--a1-soft)" stroke="var(--a1)" stroke-width="2"/><path d="M34 34V22M34 22l-6-4M34 22l6-4M26 34l8-6 8 6" fill="none" stroke="var(--mini)" stroke-width="2"/><path d="M4 36h56" stroke="var(--muted)" stroke-width="2"/></svg><h4>Soportes</h4><dl><dt>Cuándo</dt><dd>Partes en el aire</dd><dt>Tipo</dt><dd>Árbol</dd></dl><p>Solo si hay voladizos de más de unos 45°. Los de tipo árbol gastan menos y se quitan mejor.</p></div>
+        <div class="set"><svg viewBox="0 0 64 40" aria-hidden="true"><rect x="22" y="8" width="20" height="24" rx="2" fill="var(--fil2)"/><rect x="12" y="30" width="40" height="4" rx="1" fill="var(--a1)"/></svg><h4>Borde (brim)</h4><dl><dt>Cuándo</dt><dd>Poca base o piezas altas</dd></dl><p>Un reborde fino que agarra la pieza a la placa. Se corta al terminar.</p></div>
+        <div class="set"><svg viewBox="0 0 64 40" aria-hidden="true"><rect x="10" y="20" width="44" height="14" rx="2" fill="var(--fil3)"/><rect x="10" y="12" width="44" height="8" rx="2" fill="var(--fil1)" stroke="var(--line)"/><rect x="18" y="6" width="10" height="6" rx="1" fill="var(--fil4)"/></svg><h4>Multicolor</h4><dl><dt>Pintar</dt><dd>Herramienta de colorear</dd><dt>Ahorrar</dt><dd>Purgar en el relleno</dd></dl><p>Purgar dentro del relleno o de otro objeto aprovecha parte del filamento que se tiraría.</p></div>
+      </div>
+      <p class="note">Orientación: pon la cara más plana sobre la cama. Si la pieza tiene que aguantar fuerza, que las capas no queden en la dirección en la que se va a romper.</p>
+    </section>
+
+    <section aria-labelledby="h-models">
+      <div class="sec-head"><span class="eyebrow">Para empezar</span><h3 id="h-models">Modelos para imprimir al principio</h3></div>
+      <p>Están en el orden en que te recomiendo imprimirlos. Todos son gratis en MakerWorld. Cada enlace abre la búsqueda: elige un modelo con muchas descargas y con perfil para la A1. Marca los que ya hayas impreso.</p>
+      <div class="chips" role="group" aria-label="Filtrar modelos">
+        <button type="button" data-f="todos" aria-pressed="true">Todos</button>
+        <button type="button" data-f="impresora" aria-pressed="false">Para la impresora</button>
+        <button type="button" data-f="casa" aria-pressed="false">Útiles en casa</button>
+        <button type="button" data-f="color" aria-pressed="false">Multicolor</button>
+        <button type="button" data-f="ocio" aria-pressed="false">Para divertirse</button>
+      </div>
+      <div class="models" id="models">
+        <article class="model" data-c="ocio"><header><span class="mtag">Para divertirse</span><button type="button" class="hecho" aria-pressed="false" aria-label="Marcar Benchy como impreso"></button></header><svg class="mimg" viewBox="0 0 64 64" aria-hidden="true"><use href="#m-benchy"/></svg><h4>Benchy</h4><p>El barquito de prueba clásico. Sirve para ver que todo funciona y para comparar con lo que imprimen otros.</p><div class="meta"><span>≈ 15 g</span><span>&lt; 1 h</span><span>1 color</span></div><a href="https://makerworld.com/es/search/models?keyword=benchy" target="_blank" rel="noopener">Buscar "benchy" →</a></article>
+        <article class="model" data-c="impresora"><header><span class="mtag">Para la impresora</span><button type="button" class="hecho" aria-pressed="false" aria-label="Marcar recogedor de purga como impreso"></button></header><svg class="mimg" viewBox="0 0 64 64" aria-hidden="true"><use href="#m-purga"/></svg><h4>Recogedor de purga</h4><p>Con multicolor, la A1 expulsa bolitas de filamento por detrás en cada cambio de color. Esto las recoge. Es lo primero que conviene imprimir.</p><div class="meta"><span>≈ 60 g</span><span>1–3 h</span><span>1 color</span></div><a href="https://makerworld.com/es/search/models?keyword=A1%20poop%20chute" target="_blank" rel="noopener">Buscar "A1 poop chute" →</a></article>
+        <article class="model" data-c="impresora"><header><span class="mtag">Para la impresora</span><button type="button" class="hecho" aria-pressed="false" aria-label="Marcar clips de filamento como impreso"></button></header><svg class="mimg" viewBox="0 0 64 64" aria-hidden="true"><use href="#m-clip"/></svg><h4>Clips para el filamento</h4><p>Sujetan la punta de la bobina al guardarla para que no se enrede. Imprime una docena de una vez.</p><div class="meta"><span>≈ 5 g</span><span>&lt; 1 h</span><span>1 color</span></div><a href="https://makerworld.com/es/search/models?keyword=filament%20clip" target="_blank" rel="noopener">Buscar "filament clip" →</a></article>
+        <article class="model" data-c="casa"><header><span class="mtag">Útiles en casa</span><button type="button" class="hecho" aria-pressed="false" aria-label="Marcar clips de cables como impreso"></button></header><svg class="mimg" viewBox="0 0 64 64" aria-hidden="true"><use href="#m-cable"/></svg><h4>Clips para cables</h4><p>Para ordenar los cables del escritorio o de la tele. Son pequeños, salen rápido y se usan enseguida.</p><div class="meta"><span>≈ 5 g</span><span>&lt; 1 h</span><span>1 color</span></div><a href="https://makerworld.com/es/search/models?keyword=cable%20clip" target="_blank" rel="noopener">Buscar "cable clip" →</a></article>
+        <article class="model" data-c="color"><header><span class="mtag">Multicolor</span><button type="button" class="hecho" aria-pressed="false" aria-label="Marcar llavero con nombre como impreso"></button></header><svg class="mimg" viewBox="0 0 64 64" aria-hidden="true"><use href="#m-llavero"/></svg><h4>Llavero con tu nombre</h4><p>Tu primera pieza multicolor. Los colores van por capas (base de un color y letras de otro), así que gasta muy poco en purga.</p><div class="meta"><span>≈ 8 g</span><span>&lt; 1 h</span><span>2 colores</span></div><a href="https://makerworld.com/es/search/models?keyword=name%20keychain" target="_blank" rel="noopener">Buscar "name keychain" →</a></article>
+        <article class="model" data-c="impresora"><header><span class="mtag">Para la impresora</span><button type="button" class="hecho" aria-pressed="false" aria-label="Marcar muestras de color como impreso"></button></header><svg class="mimg" viewBox="0 0 64 64" aria-hidden="true"><use href="#m-muestras"/></svg><h4>Muestras de color</h4><p>Una tarjeta por filamento, con su nombre en relieve. Así ves cómo queda impreso cada color antes de elegirlo.</p><div class="meta"><span>≈ 4 g</span><span>&lt; 1 h</span><span>1–2 colores</span></div><a href="https://makerworld.com/es/search/models?keyword=filament%20swatch" target="_blank" rel="noopener">Buscar "filament swatch" →</a></article>
+        <article class="model" data-c="casa"><header><span class="mtag">Útiles en casa</span><button type="button" class="hecho" aria-pressed="false" aria-label="Marcar soporte de móvil como impreso"></button></header><svg class="mimg" viewBox="0 0 64 64" aria-hidden="true"><use href="#m-movil"/></svg><h4>Soporte para el móvil</h4><p>De los objetos más impresos. Los hay plegables, que caben en el bolsillo.</p><div class="meta"><span>≈ 30 g</span><span>1–3 h</span><span>1 color</span></div><a href="https://makerworld.com/es/search/models?keyword=phone%20stand" target="_blank" rel="noopener">Buscar "phone stand" →</a></article>
+        <article class="model" data-c="color"><header><span class="mtag">Multicolor</span><button type="button" class="hecho" aria-pressed="false" aria-label="Marcar posavasos como impreso"></button></header><svg class="mimg" viewBox="0 0 64 64" aria-hidden="true"><use href="#m-posavasos"/></svg><h4>Posavasos</h4><p>Planos y con el dibujo en las capas de arriba: el mejor ejemplo de multicolor que sale bien a la primera.</p><div class="meta"><span>≈ 20 g</span><span>1–3 h</span><span>2–4 colores</span></div><a href="https://makerworld.com/es/search/models?keyword=multicolor%20coaster" target="_blank" rel="noopener">Buscar "multicolor coaster" →</a></article>
+        <article class="model" data-c="ocio"><header><span class="mtag">Para divertirse</span><button type="button" class="hecho" aria-pressed="false" aria-label="Marcar dragón articulado como impreso"></button></header><svg class="mimg" viewBox="0 0 64 64" aria-hidden="true"><use href="#m-dragon"/></svg><h4>Dragón articulado</h4><p>Sale de la impresora ya montado y con las articulaciones móviles. Impresiona mucho a quien lo ve por primera vez.</p><div class="meta"><span>≈ 40 g</span><span>1–3 h</span><span>1 color</span></div><a href="https://makerworld.com/es/search/models?keyword=articulated%20dragon" target="_blank" rel="noopener">Buscar "articulated dragon" →</a></article>
+        <article class="model" data-c="casa"><header><span class="mtag">Útiles en casa</span><button type="button" class="hecho" aria-pressed="false" aria-label="Marcar cajas Gridfinity como impreso"></button></header><svg class="mimg" viewBox="0 0 64 64" aria-hidden="true"><use href="#m-grid"/></svg><h4>Cajas Gridfinity</h4><p>Un sistema de cajitas modulares para ordenar cajones. Empieza con una base y un par de cajas, y ve añadiendo.</p><div class="meta"><span>≈ 20–80 g</span><span>1–3 h</span><span>1 color</span></div><a href="https://makerworld.com/es/search/models?keyword=gridfinity" target="_blank" rel="noopener">Buscar "gridfinity" →</a></article>
+        <article class="model" data-c="impresora"><header><span class="mtag">Para la impresora</span><button type="button" class="hecho" aria-pressed="false" aria-label="Marcar soporte del AMS lite como impreso"></button></header><svg class="mimg" viewBox="0 0 64 64" aria-hidden="true"><use href="#m-soporte"/></svg><h4>Soporte del AMS lite encima</h4><p>Sube el AMS lite sobre la impresora para ahorrar sitio. Elige uno con comentarios recientes y comprueba que no tiembla.</p><div class="meta"><span>≈ 150 g</span><span>3+ h</span><span>1 color</span></div><a href="https://makerworld.com/es/search/models?keyword=AMS%20lite%20top%20mount%20A1" target="_blank" rel="noopener">Buscar "AMS lite top mount A1" →</a></article>
+        <article class="model" data-c="color"><header><span class="mtag">Multicolor</span><button type="button" class="hecho" aria-pressed="false" aria-label="Marcar figura multicolor como impreso"></button></header><svg class="mimg" viewBox="0 0 64 64" aria-hidden="true"><use href="#m-figura"/></svg><h4>Figura multicolor</h4><p>Cuando ya tengas práctica. Gasta más filamento en purga porque cambia de color en cada capa. Fíjate en el peso total que indica el modelo.</p><div class="meta"><span>≈ 50–150 g</span><span>3+ h</span><span>4 colores</span></div><a href="https://makerworld.com/es/search/models?keyword=multicolor%20figure" target="_blank" rel="noopener">Buscar "multicolor figure" →</a></article>
+      </div>
+      <p class="note">El peso y el tiempo son orientativos: dependen del modelo exacto que elijas. MakerWorld muestra los dos antes de imprimir. <span id="hechos">0 de 12 impresos.</span></p>
+    </section>
+    <section aria-labelledby="h-coste">
+      <div class="sec-head"><span class="eyebrow">Cuentas</span><h3 id="h-coste">¿Cuánto cuesta imprimir una pieza?</h3></div>
+      <p>MakerWorld y Bambu Studio te dicen el peso y el tiempo de cada modelo. Ponlos aquí y verás lo que cuesta de verdad. Los valores de ejemplo son un soporte de móvil.</p>
+      <div class="coste">
+        <div class="cf">
+          <label for="k-g">Peso de la pieza <span>g</span></label><input id="k-g" type="number" min="1" max="2000" value="30" inputmode="decimal">
+          <label for="k-p">Precio del filamento <span>€/kg</span></label><input id="k-p" type="number" min="1" max="200" step="0.01" value="10.59" inputmode="decimal">
+          <label for="k-pu">Purga multicolor <span>%</span></label><input id="k-pu" type="number" min="0" max="300" value="0" inputmode="decimal">
+          <label for="k-h">Tiempo <span>h</span></label><input id="k-h" type="number" min="0" max="200" step="0.1" value="1.5" inputmode="decimal">
+          <label for="k-w">Consumo medio <span>W</span></label><input id="k-w" type="number" min="0" max="2000" value="100" inputmode="decimal">
+          <label for="k-kwh">Precio de la luz <span>€/kWh</span></label><input id="k-kwh" type="number" min="0" max="2" step="0.01" value="0.15" inputmode="decimal">
+        </div>
+        <div class="co-out" aria-live="polite">
+          <span class="eyebrow">Coste de la pieza</span>
+          <b id="k-total">0,34 €</b>
+          <ul class="lines"><li><i class="k k1"></i><span>Filamento</span><em id="k-fil">0,32 €</em></li><li><i class="k k3"></i><span>Luz</span><em id="k-luz">0,02 €</em></li></ul>
+          <p class="note" id="k-bob">Con una bobina de 1 kg salen unas 33 piezas como esta.</p>
+        </div>
+      </div>
+      <p class="note">El consumo medio de 100 W es una cifra orientativa: depende de la impresora, la temperatura de la cama y la duración. La purga del multicolor puede llegar a pesar tanto como la pieza; MakerWorld la incluye en el peso total del modelo.</p>
+    </section>
+
+    <section aria-labelledby="h-fix">
+      <div class="sec-head"><span class="eyebrow">Problemas</span><h3 id="h-fix">Si algo sale mal</h3></div>
+      <div class="fixes">
+        <details><summary>La pieza no se pega a la cama</summary><p>Lava la placa con agua y jabón de platos: casi siempre es grasa de los dedos. Comprueba que en Bambu Studio está elegida la placa Textured PEI. En piezas con poca base, activa un borde (brim).</p></details>
+        <details><summary>Sale una maraña de hilos ("espagueti")</summary><p>La pieza se ha soltado a mitad. Cancela la impresión, limpia la placa y vuelve a probar con borde. Si se repite en el mismo modelo, prueba otro perfil con soportes.</p></details>
+        <details><summary>Hilos finos entre partes de la pieza</summary><p>Casi siempre es filamento húmedo. Sécalo (en el horno a 45–50 °C, 4–6 horas, o con un secador) y guárdalo en la caja con gel de sílice.</p></details>
+        <details><summary>El AMS lite no carga o se atasca</summary><p>Corta la punta en diagonal, comprueba que la bobina gira libre y que el filamento no está cruzado sobre sí mismo. Si la bobina es de cartón y roza, usa un adaptador o un carrete reutilizable.</p></details>
+        <details><summary>No sale filamento por la boquilla</summary><p>La impresora lo detecta y te avisa. Sigue el asistente de la pantalla. Si la boquilla está atascada, el hotend de la A1 se cambia en un minuto sin herramientas.</p></details>
+        <details><summary>Colores manchados o mezclados</summary><p>Pasa sobre todo al cambiar de un color oscuro a uno claro. En Bambu Studio sube el volumen de purga de ese cambio o elige colores más parecidos.</p></details>
+      </div>
+    </section>
+
+    <section aria-labelledby="h-glos">
+      <div class="sec-head"><span class="eyebrow">Glosario</span><h3 id="h-glos">Palabras que vas a leer mucho</h3></div>
+      <label class="search" for="glosQ"><span class="sr">Buscar en el glosario</span><input id="glosQ" type="search" placeholder="Buscar una palabra…" autocomplete="off"></label>
+      <dl class="glos" id="glos">
+        <div><dt>PLA</dt><dd>El filamento más fácil y el más usado. Rígido, no huele y no necesita cama caliente alta.</dd></div>
+        <div><dt>PETG</dt><dd>Filamento más resistente al calor y a los golpes que el PLA, pero hace más hilos y coge humedad.</dd></div>
+        <div><dt>AMS lite</dt><dd>El cargador de 4 bobinas de la A1. Cambia de filamento solo durante la impresión.</dd></div>
+        <div><dt>Purga</dt><dd>Filamento que se tira al cambiar de color para limpiar la boquilla. Es el coste oculto del multicolor.</dd></div>
+        <div><dt>Placa (PEI texturizada)</dt><dd>La lámina magnética donde se imprime. Se quita y se flexiona para soltar las piezas.</dd></div>
+        <div><dt>Laminador (Bambu Studio)</dt><dd>El programa que convierte un modelo 3D en las órdenes para la impresora: capas, temperatura, velocidad.</dd></div>
+        <div><dt>Altura de capa</dt><dd>El grosor de cada capa. 0,2 mm es lo normal; más fina queda más lisa pero tarda más.</dd></div>
+        <div><dt>Relleno</dt><dd>El interior de la pieza, que no es macizo. Un 15 % basta para casi todo; más relleno, más resistencia y más peso.</dd></div>
+        <div><dt>Soportes</dt><dd>Estructuras que se imprimen debajo de las partes que quedan en el aire. Se quitan al terminar.</dd></div>
+        <div><dt>Borde (brim)</dt><dd>Un reborde fino alrededor de la base para que la pieza se agarre mejor a la placa. Se corta después.</dd></div>
+        <div><dt>Hotend y boquilla</dt><dd>La parte que calienta y funde el filamento. En la A1 se cambia entera sin herramientas.</dd></div>
+        <div><dt>Z offset</dt><dd>La distancia entre la boquilla y la cama en la primera capa. La A1 la ajusta sola.</dd></div>
+        <div><dt>STL y 3MF</dt><dd>Formatos de modelos 3D. El 3MF puede llevar también los colores y los ajustes de impresión.</dd></div>
+        <div><dt>MakerWorld</dt><dd>La web de modelos gratis de Bambu Lab. Muchos tienen un perfil listo para la A1.</dd></div>
+      </dl>
+      <p class="note" id="glosNada" hidden>No hay ninguna palabra con ese texto.</p>
+    </section>
+    <section aria-labelledby="h-links">
+      <div class="sec-head"><span class="eyebrow">Enlaces</span><h3 id="h-links">Para tener a mano</h3></div>
+      <div class="links">
+        <a class="lk" href="https://makerworld.com/es" target="_blank" rel="noopener"><svg viewBox="0 0 40 40" aria-hidden="true"><rect x="6" y="6" width="28" height="28" rx="7" fill="var(--a1-soft)" stroke="var(--a1)" stroke-width="2.5"/><path d="M13 27V14l7 8 7-8v13" fill="none" stroke="var(--a1)" stroke-width="2.5" stroke-linejoin="round"/></svg><b>MakerWorld</b><span>Modelos gratis con perfil para tu impresora</span></a>
+        <a class="lk" href="https://bambulab.com/es/download" target="_blank" rel="noopener"><svg viewBox="0 0 40 40" aria-hidden="true"><rect x="10" y="4" width="20" height="32" rx="4" fill="var(--soft)" stroke="var(--fg)" stroke-width="2.5"/><path d="M20 12v12M15 19l5 5 5-5" fill="none" stroke="var(--mini)" stroke-width="2.5" stroke-linecap="round"/></svg><b>Bambu Studio y Bambu Handy</b><span>Descarga el programa para el ordenador y la app del móvil</span></a>
+        <a class="lk" href="https://wiki.bambulab.com/en/a1/maintenance" target="_blank" rel="noopener"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M8 8h16a6 6 0 0 1 6 6v18H14a6 6 0 0 1-6-6z" fill="var(--soft)" stroke="var(--fg)" stroke-width="2.5"/><path d="M13 15h11M13 21h11M13 27h7" stroke="var(--a1)" stroke-width="2"/></svg><b>Wiki de Bambu Lab</b><span>Guías de mantenimiento y reparación con vídeo</span></a>
+        <a class="lk" href="https://eu.store.bambulab.com/es" target="_blank" rel="noopener"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M6 10h4l4 16h16l4-12H12" fill="none" stroke="var(--fg)" stroke-width="2.5" stroke-linejoin="round"/><circle cx="16" cy="32" r="2.5" fill="var(--a1)"/><circle cx="28" cy="32" r="2.5" fill="var(--a1)"/></svg><b>Tienda oficial</b><span>Impresoras, filamento y repuestos</span></a>
+      </div>
+    </section>
+  </div>
+
+  <div class="foot">
+    <p>Precios de la <a href="https://eu.store.bambulab.com/es/collections/3d-printer" target="_blank" rel="noopener">tienda oficial de Bambu Lab</a> y especificaciones de su <a href="https://bambulab.com/es/compare" target="_blank" rel="noopener">comparativa oficial</a>, consultados el 28 de noviembre de 2026. Mantenimiento: <a href="https://wiki.bambulab.com/en/a1/maintenance" target="_blank" rel="noopener">wiki de Bambu Lab</a>.</p>
+    <p>Los precios cambian a diario. Comprueba el total en el carrito.</p>
+  </div>
+</main>
+
+<script>
+(function(){
+  var root=document.documentElement, btn=document.getElementById('themeBtn');
+  var quieto=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var mem={};
+  function leer(k){try{var v=localStorage.getItem(k);if(v!==null)return v;}catch(e){}return k in mem?mem[k]:null;}
+  function guardar(k,v){mem[k]=v;try{localStorage.setItem(k,v)}catch(e){}}
+
+  /* tema */
+  var saved=leer('tema'); if(saved) root.setAttribute('data-theme',saved);
+  function isDark(){var t=root.getAttribute('data-theme'); return t? t==='dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;}
+  function label(){btn.textContent=isDark()?'☀ Claro':'☾ Oscuro';}
+  label();
+  btn.addEventListener('click',function(){var t=isDark()?'light':'dark';root.setAttribute('data-theme',t);guardar('tema',t);label();});
+
+  /* pieza multicolor de la portada: 30 capas en 4 colores */
+  var NS='http://www.w3.org/2000/svg', g=document.getElementById('layers'), ams=document.getElementById('amsDots');
+  var cols=['var(--fil1)','var(--fil2)','var(--fil3)','var(--fil4)'], N=30, h=6, base=246;
+  for(var c=0;c<4;c++){var d=document.createElementNS(NS,'circle');d.setAttribute('cx',160-54+c*36);d.setAttribute('cy',14);d.setAttribute('r',9);d.setAttribute('fill',cols[c]);d.setAttribute('stroke','var(--line)');d.setAttribute('stroke-width','1.5');ams.appendChild(d);}
+  for(var i=0;i<N;i++){
+    var t=i/(N-1), w=150+70*Math.sin(t*Math.PI*1.15)-30*t; /* silueta de jarrón */
+    var r=document.createElementNS(NS,'rect');
+    r.setAttribute('x',(160-w/2).toFixed(1)); r.setAttribute('y',(base-(i+1)*h).toFixed(1));
+    r.setAttribute('width',w.toFixed(1)); r.setAttribute('height',(h-0.9).toFixed(1)); r.setAttribute('rx','2');
+    r.setAttribute('fill',cols[Math.min(3,Math.floor(i/(N/4)))]);
+    r.setAttribute('stroke','var(--line)'); r.setAttribute('stroke-width','.6');
+    r.setAttribute('class','ly'); r.style.animationDelay=(0.3+i*0.09)+'s';
+    g.appendChild(r);
+  }
+  var noz=document.getElementById('nozzle'), topY=base-N*h-26;
+  noz.innerHTML='<rect x="146" y="'+(topY-14)+'" width="28" height="16" rx="3" fill="var(--fg)"/><path d="M154 '+(topY+2)+'h12l-4 8h-4z" fill="var(--a1)"/>';
+  noz.parentNode.style.animationDelay='.3s';
+  noz.style.animationDelay='.3s';
+
+  /* barra de progreso como capas impresas y capítulo activo */
+  var prog=document.getElementById('prog'), layer=document.getElementById('layer');
+  var navs=[].slice.call(document.querySelectorAll('.nav a'));
+  var caps=navs.map(function(a){return document.querySelector(a.getAttribute('href'))});
+  function onScroll(){
+    var max=document.documentElement.scrollHeight-innerHeight, p=max>0?Math.min(1,scrollY/max):0;
+    prog.style.width=(p*100)+'%'; layer.textContent='capa '+Math.round(p*120)+'/120';
+    var act=-1; caps.forEach(function(c,k){if(c&&c.getBoundingClientRect().top<innerHeight*0.35) act=k;});
+    navs.forEach(function(a,k){a.classList.toggle('on',k===act)});
+  }
+  addEventListener('scroll',onScroll,{passive:true}); addEventListener('resize',onScroll); onScroll();
+
+  /* cifras de la portada */
+  if(!quieto){[].forEach.call(document.querySelectorAll('[data-count]'),function(el){
+    var fin=+el.getAttribute('data-count'), t0=null;
+    function paso(ts){if(!t0)t0=ts;var k=Math.min(1,(ts-t0)/900);el.textContent=Math.round(fin*(1-Math.pow(1-k,3)));if(k<1)requestAnimationFrame(paso);}
+    requestAnimationFrame(paso);
+  });}
+
+  /* aparición al entrar en pantalla (el contenido es visible en reposo; solo se anima) */
+  if(!quieto && 'IntersectionObserver' in window){
+    var sel='.sec-head,.pick,.tablebox,.vol,.item,.card-c,.spool,.tips,.easy,.sum,.gear-group>header,.ch-head,.steps li,.model,.fixes details,.cfg fieldset,.calc-total,.glos div,.pk,.gr,.chooser,.tip,.set,.lk,.cf,.co-out,.week li';
+    var vistos=new WeakSet();
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){
+      if(e.isIntersecting && !vistos.has(e.target)){vistos.add(e.target);
+        var hermanos=[].slice.call(e.target.parentNode.children), k=Math.max(0,hermanos.indexOf(e.target));
+        e.target.style.animationDelay=Math.min(k,6)*60+'ms'; e.target.classList.add('in'); io.unobserve(e.target);}
+    });},{rootMargin:'0px 0px -40px 0px'});
+    [].forEach.call(document.querySelectorAll(sel),function(el){
+      if(el.getBoundingClientRect().top>innerHeight) io.observe(el);
+    });
+  }
+
+  /* listas que se pueden marcar */
+  [].forEach.call(document.querySelectorAll('.checks.tick'),function(lista,li){
+    [].forEach.call(lista.children,function(it,k){
+      var key='chk-'+li+'-'+k;
+      it.setAttribute('role','checkbox'); it.tabIndex=0;
+      function pinta(on){it.classList.toggle('done',on);it.setAttribute('aria-checked',on?'true':'false');}
+      pinta(leer(key)==='1');
+      function cambia(){var on=!it.classList.contains('done');pinta(on);guardar(key,on?'1':'0');}
+      it.addEventListener('click',cambia);
+      it.addEventListener('keydown',function(e){if(e.key===' '||e.key==='Enter'){e.preventDefault();cambia();}});
+    });
+  });
+
+  /* calculadora */
+  var IMP={a1mini:{n:'A1 mini',img:'i-mini',sin:179,combo:279,ams:'i-amslite'},a1:{n:'A1',img:'i-a1',sin:239,combo:339,ams:'i-amslite'},
+    a2l:{n:'A2L',img:'i-a2l',sin:349,combo:449,ams:'i-amslite'},p1s:{n:'P1S',img:'i-box',sin:349,combo:469,pro:499,ams:'i-ams'},
+    p2s:{n:'P2S',img:'i-p2s',sin:449,combo:599,ams:'i-ams'},x2d:{n:'X2D',img:'i-x2d',sin:549,combo:749,ams:'i-ams'}};
+  var PVP={pla:{carrete:19.99,recarga:16.99},petg:{carrete:18.99,recarga:15.99}}, CON={pla:10.59,petg:10.06};
+  var PRESETS={minimo:{pr:'a1mini',ver:'combo',pla:4,petg:0,modo:'con',fmt:'carrete',acc:['x-alc','x-ali']},
+    recomendado:{pr:'a1',ver:'combo',pla:4,petg:0,modo:'con',fmt:'carrete',acc:['x-alc','x-caja','x-ali','x-bal']},
+    completo:{pr:'a1',ver:'combo',pla:6,petg:0,modo:'con',fmt:'carrete',acc:['x-alc','x-caja','x-ali','x-bal','x-placa','x-hot','x-sec','x-acei']},
+    alta:{pr:'p2s',ver:'combo',pla:4,petg:2,modo:'con',fmt:'carrete',acc:['x-alc','x-caja','x-ali','x-placa']}};
+  var n={pla:4,petg:0}, mostrado=0;
+  var tot=document.getElementById('calcTotal'), lines=document.getElementById('lines'), msg=document.getElementById('calcMsg');
+  var accs=[].slice.call(document.querySelectorAll('.accs input')), presetBtns=[].slice.call(document.querySelectorAll('.presets2 button'));
+  function eur(x){return x.toFixed(2).replace('.',',').replace(',00','')+' €';}
+  function val(name){var r=document.querySelector('input[name="'+name+'"]:checked');return r?r.value:null;}
+  function setRadio(name,v){var r=document.querySelector('input[name="'+name+'"][value="'+v+'"]');if(r)r.checked=true;}
+  function dto(k){return k>=14?.47:k>=10?.43:k>=6?.35:k>=4?.25:0;}
+  function aplica(p){setRadio('pr',p.pr);setRadio('ver',p.ver);n.pla=p.pla;n.petg=p.petg;setRadio('modo',p.modo);setRadio('fmt',p.fmt);
+    accs.forEach(function(a){a.checked=p.acc.indexOf(a.id)>=0;});}
+  function estado(){return {pr:val('pr'),ver:val('ver'),pla:n.pla,petg:n.petg,modo:val('modo'),fmt:val('fmt'),acc:accs.filter(function(a){return a.checked}).map(function(a){return a.id})};}
+  function calcula(anima){
+    var e=estado(), imp=IMP[e.pr], pro=document.getElementById('ver-pro');
+    pro.disabled=!imp.pro; pro.parentNode.classList.toggle('off',!imp.pro);
+    if(e.ver==='pro'&&!imp.pro){setRadio('ver','combo');e.ver='combo';}
+    var con=e.modo==='con';
+    document.getElementById('fmt-recarga').disabled=con; document.getElementById('fmt-recarga').parentNode.classList.toggle('off',con);
+    if(con&&e.fmt==='recarga'){setRadio('fmt','carrete');e.fmt='carrete';}
+    var pImp=imp[e.ver], nombre=imp.n+(e.ver==='sin'?'':e.ver==='pro'?' Combo AMS 2 Pro':' Combo');
+    var envio=10, k=e.pla+e.petg, d=dto(k);
+    function unit(t){return con?CON[t]:Math.round(PVP[t][e.fmt]*(1-d)*100)/100;}
+    var fil=e.pla*unit('pla')+e.petg*unit('petg');
+    var filAparte=e.pla*Math.round(PVP.pla.carrete*(1-d)*100)/100+e.petg*Math.round(PVP.petg.carrete*(1-d)*100)/100;
+    var acc=0, accN=[]; accs.forEach(function(a){if(a.checked){acc+=+a.getAttribute('data-p');accN.push(a.getAttribute('data-n'));}});
+    var t=pImp+envio+fil+acc;
+    document.getElementById('n-pla').textContent=e.pla; document.getElementById('n-petg').textContent=e.petg;
+    document.getElementById('pu-pla').textContent=eur(unit('pla'))+' / bobina'+(con?' (oferta con impresora)':d?' (−'+Math.round(d*100)+' %)':' (sin descuento)');
+    document.getElementById('pu-petg').textContent=eur(unit('petg'))+' / bobina'+(con?' (oferta con impresora)':d?' (−'+Math.round(d*100)+' %)':' (sin descuento)');
+    document.getElementById('calcName').textContent=nombre;
+    document.getElementById('prevP').setAttribute('href','#'+imp.img);
+    var pa=document.getElementById('prevA'); pa.style.display=e.ver==='sin'?'none':'';
+    pa.setAttribute('href','#'+imp.ams);
+    if(imp.ams==='i-ams'){pa.setAttribute('y','50');pa.setAttribute('height','34');pa.setAttribute('x','150');pa.setAttribute('width','120');}
+    else{pa.setAttribute('y','0');pa.setAttribute('height','120');pa.setAttribute('x','168');pa.setAttribute('width','100');}
+    var partes=[[pImp,'Impresora: '+nombre],[envio,'Envío de la impresora (aprox.)'],[fil,'Filamento: '+(e.pla?e.pla+' PLA':'')+(e.pla&&e.petg?' + ':'')+(e.petg?e.petg+' PETG':'')+(k?'':'ninguno')],[acc,'Accesorios: '+(accN.length?accN.length+(accN.length>1?' artículos':' artículo'):'ninguno')]];
+    lines.innerHTML=partes.map(function(p,i){return '<li><i class="k k'+(i+1)+'"></i><span>'+p[1]+'</span><em>'+eur(p[0])+'</em></li>';}).join('');
+    [].forEach.call(document.querySelectorAll('#stack span'),function(s,i){s.style.width=(t?partes[i][0]/t*100:0)+'%';});
+    var m=[];
+    if(con&&k) m.push('Con la impresora ahorras '+eur(filAparte-fil)+' en filamento frente a comprarlo aparte.');
+    if(!con&&k&&k<4) m.push('Con 4 bobinas o más (puedes mezclar PLA y PETG) baja un 25 %.');
+    if(!con&&k&&fil<55) m.push('Si lo pides en otro pedido, el envío es gratis a partir de 55 €.');
+    if(!con&&e.fmt==='recarga') m.push('La recarga necesita un carrete reutilizable.');
+    if(con&&e.pr!=='a1') m.push('La oferta de filamento la he visto en la ficha de la A1. Compruébala en la de la '+imp.n+'.');
+    if(e.ver==='sin') m.push('Sin AMS imprime en un solo color.');
+    if(e.petg&&(e.pr==='a1mini')) m.push('El PETG va mejor con cama a más de 80 °C: la A1 mini se queda justa.');
+    msg.textContent=m.join(' ');
+    presetBtns.forEach(function(b){var p=PRESETS[b.getAttribute('data-preset')];var igual=JSON.stringify(p)===JSON.stringify(e);b.setAttribute('aria-pressed',igual?'true':'false');});
+    guardar('calc2',JSON.stringify(e));
+    var ini=mostrado,t0=null; mostrado=t;
+    if(!anima||quieto){tot.textContent=Math.round(t)+' €';return;}
+    tot.classList.remove('bump'); void tot.offsetWidth; tot.classList.add('bump');
+    function paso(ts){if(!t0)t0=ts;var q=Math.min(1,(ts-t0)/450);tot.textContent=Math.round(ini+(t-ini)*(1-Math.pow(1-q,3)))+' €';if(q<1)requestAnimationFrame(paso);}
+    requestAnimationFrame(paso);
+  }
+  var cargado=false; try{var g=JSON.parse(leer('calc2')||'null'); if(g&&IMP[g.pr]){aplica(g);cargado=true;}}catch(err){} if(!cargado) aplica(PRESETS.recomendado);
+  [].forEach.call(document.querySelectorAll('.cfg input'),function(i){i.addEventListener('change',function(){calcula(true);});});
+  [].forEach.call(document.querySelectorAll('.step button'),function(b){b.addEventListener('click',function(){
+    var t=b.getAttribute('data-step'); n[t]=Math.max(0,Math.min(20,n[t]+(+b.getAttribute('data-d')))); calcula(true);});});
+  presetBtns.forEach(function(b){b.addEventListener('click',function(){aplica(PRESETS[b.getAttribute('data-preset')]);calcula(true);});});
+  calcula(false);
+
+  /* modelos: filtro y marcados */
+  var fichas=[].slice.call(document.querySelectorAll('#models .model')), chips=[].slice.call(document.querySelectorAll('.chips button')), hechos=document.getElementById('hechos');
+  function cuenta(){var n=fichas.filter(function(f){return f.classList.contains('done')}).length;hechos.textContent=n+' de '+fichas.length+' impresos.';}
+  fichas.forEach(function(f,k){
+    var b=f.querySelector('.hecho'), key='modelo-'+k;
+    function pinta(on){b.setAttribute('aria-pressed',on?'true':'false');f.classList.toggle('done',on);}
+    pinta(leer(key)==='1');
+    b.addEventListener('click',function(){var on=b.getAttribute('aria-pressed')!=='true';pinta(on);guardar(key,on?'1':'0');cuenta();});
+  });
+  cuenta();
+  chips.forEach(function(ch){ch.addEventListener('click',function(){
+    var f=ch.getAttribute('data-f');
+    chips.forEach(function(o){o.setAttribute('aria-pressed',o===ch?'true':'false')});
+    var k=0;
+    fichas.forEach(function(m){var ver=f==='todos'||m.getAttribute('data-c')===f;m.hidden=!ver;
+      m.classList.remove('sale','in');
+      if(ver&&!quieto){void m.offsetWidth;m.style.animationDelay=(k++*45)+'ms';m.classList.add('sale');}});
+  });});
+
+  /* glosario */
+  var q=document.getElementById('glosQ'), filas=[].slice.call(document.querySelectorAll('#glos div')), nada=document.getElementById('glosNada');
+  filas.forEach(function(d){d.setAttribute('data-t',d.querySelector('dt').textContent);d.setAttribute('data-d',d.querySelector('dd').textContent);});
+  function esc(x){return x.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
+  function marca(txt,v){if(!v)return esc(txt);var i=txt.toLowerCase().indexOf(v);if(i<0)return esc(txt);return esc(txt.slice(0,i))+'<mark>'+esc(txt.slice(i,i+v.length))+'</mark>'+esc(txt.slice(i+v.length));}
+  q.addEventListener('input',function(){
+    var v=q.value.trim().toLowerCase(), n=0;
+    filas.forEach(function(d){var t=d.getAttribute('data-t'), dd=d.getAttribute('data-d');var ok=!v||(t+' '+dd).toLowerCase().indexOf(v)>=0;d.hidden=!ok;if(ok)n++;
+      d.querySelector('dt').innerHTML=marca(t,v); d.querySelector('dd').innerHTML=marca(dd,v);});
+    nada.hidden=n>0;
+  });
+
+  /* comparativa: solo lo que cambia */
+  var dif=document.getElementById('soloDif');
+  if(dif){var sv=leer('soloDif')==='1';dif.checked=sv;dif.closest('section').classList.toggle('dif',sv);
+    dif.addEventListener('change',function(){dif.closest('section').classList.toggle('dif',dif.checked);guardar('soloDif',dif.checked?'1':'0');});}
+
+  /* recomendador */
+  var CAND=[
+    {id:'a1mini',n:'A1 mini',slug:'a1-mini',img:'i-mini',ams:'i-amslite',sin:179,combo:279,tam:180,mat:['pla'],por:'Es la más barata y lo que quieres imprimir cabe en 18 cm.'},
+    {id:'a1',n:'A1',slug:'a1',img:'i-a1',ams:'i-amslite',sin:239,combo:339,tam:256,mat:['pla'],por:'Imprime PLA y PETG con cama a 100 °C y piezas de hasta 25 cm.'},
+    {id:'p1s',n:'P1S',slug:'p1s',img:'i-box',ams:'i-ams',sin:349,combo:469,tam:256,mat:['pla','abs'],por:'Es la cerrada más barata: ABS y ASA para piezas que aguanten sol y calor.'},
+    {id:'a2l',n:'A2L',slug:'a2l',img:'i-a2l',ams:'i-amslite',sin:349,combo:449,tam:320,mat:['pla'],por:'Es la única con más de 25 cm: hasta 330 × 320 × 325 mm.'},
+    {id:'p2s',n:'P2S',slug:'p2s',img:'i-p2s',ams:'i-ams',sin:449,combo:599,tam:256,mat:['pla','abs','cf'],por:'Cerrada y con boquilla endurecida de serie: vale para fibra de carbono y técnicos.'},
+    {id:'x2d',n:'X2D',slug:'x2d',img:'i-x2d',ams:'i-ams',sin:549,combo:749,tam:256,mat:['pla','abs','cf'],por:'Dos boquillas, cama a 120 °C y todos los materiales.'}];
+  var chA=document.querySelector('.ch-a'), pres=document.getElementById('q-pres');
+  function recomienda(anima){
+    var mat=val('q-mat'), tam=val('q-tam'), col=val('q-col'), max=+pres.value;
+    document.getElementById('q-pres-o').textContent=max+' €';
+    var need={s:0,m:250,l:300}[tam];
+    var ok=CAND.filter(function(c){return c.mat.indexOf(mat)>=0&&c.tam>=need&&(tam!=='s'||true);});
+    var precio=function(c){return col==='multi'?c.combo:c.sin;};
+    ok.sort(function(a,b){return precio(a)-precio(b);});
+    if(tam!=='s') ok=ok.filter(function(c){return c.id!=='a1mini';});
+    var dentro=ok.filter(function(c){return precio(c)<=max;});
+    var r=dentro[0]||ok[0], extra='';
+    if(!r){r=CAND[3];extra=' Ninguna cerrada tiene más de 25 cm: si necesitas ABS en piezas grandes, tendrás que imprimirlas por partes.';}
+    else if(!dentro.length) extra=' Se pasa de tu presupuesto en '+(precio(r)-max)+' €: es la más barata que cumple lo que pides.';
+    var nombre=r.n+(col==='multi'?' Combo':''), p=precio(r);
+    document.getElementById('chName').textContent=nombre;
+    document.getElementById('chPrice').textContent=p+' €';
+    document.getElementById('chWhy').textContent=r.por+extra;
+    document.getElementById('chLink').href='https://eu.store.bambulab.com/es/products/'+r.slug;
+    document.getElementById('chP').setAttribute('href','#'+r.img);
+    var a=document.getElementById('chA'); a.style.display=col==='multi'?'':'none'; a.setAttribute('href','#'+r.ams);
+    if(r.ams==='i-ams'){a.setAttribute('x','150');a.setAttribute('y','50');a.setAttribute('width','120');a.setAttribute('height','34');}
+    else{a.setAttribute('x','168');a.setAttribute('y','0');a.setAttribute('width','100');a.setAttribute('height','120');}
+    if(anima&&!quieto){chA.classList.remove('cambia');void chA.offsetWidth;chA.classList.add('cambia');}
+  }
+  [].forEach.call(document.querySelectorAll('#chooser input'),function(i){i.addEventListener('input',function(){recomienda(true);});});
+  recomienda(false);
+
+  /* coste de una pieza */
+  var kIds=['k-g','k-p','k-pu','k-h','k-w','k-kwh'];
+  kIds.forEach(function(id){var v=leer(id);if(v!==null&&v!=='')document.getElementById(id).value=v;});
+  function num(id){var v=parseFloat(String(document.getElementById(id).value).replace(',','.'));return isFinite(v)&&v>=0?v:0;}
+  function eur2(x){return x.toFixed(2).replace('.',',')+' €';}
+  function coste(){
+    var g=num('k-g'), pu=num('k-pu'), gt=g*(1+pu/100);
+    var fil=gt*num('k-p')/1000, luz=num('k-w')*num('k-h')/1000*num('k-kwh'), t=fil+luz;
+    document.getElementById('k-fil').textContent=eur2(fil);
+    document.getElementById('k-luz').textContent=eur2(luz);
+    document.getElementById('k-total').textContent=eur2(t);
+    document.getElementById('k-bob').textContent=gt>0?'Con una bobina de 1 kg salen unas '+Math.floor(1000/gt)+' piezas como esta.':'Pon el peso de la pieza.';
+  }
+  kIds.forEach(function(id){document.getElementById(id).addEventListener('input',function(){guardar(id,this.value);coste();});});
+  coste();
+
+  /* registro de mantenimiento */
+  [].forEach.call(document.querySelectorAll('.mlog[data-dias]'),function(c,k){
+    var dias=+c.getAttribute('data-dias'), key='mant-'+k, b=c.querySelector('button'), sm=c.querySelector('small');
+    function pinta(){
+      var t=+leer(key)||0;
+      if(!t){sm.textContent='sin registrar';sm.className='';return;}
+      var pas=Math.floor((Date.now()-t)/86400000), falta=dias-pas;
+      sm.textContent=(pas===0?'hecho hoy':'hace '+pas+(pas===1?' día':' días'))+(falta<=0?' · toca ya':' · faltan '+falta);
+      sm.className=falta<=0?'toca':'bien';
+    }
+    b.addEventListener('click',function(){guardar(key,String(Date.now()));pinta();});
+    pinta();
+  });
+
+  /* simulador de tamaño (0,88 px por mm; base de las camas en y = 330) */
+  var K=0.88, Y0=330;
+  var maquinas=[['A1 mini',[180,180,180],'c-mini'],['Ender 3',[220,220,250],''],['A1 · P1S · P2S',[256,256,256],'c-a1'],['X2D',[256,256,260],'c-a1'],['A2L',[330,320,325],'c-a2l']];
+  var ix=document.getElementById('sx'), iy=document.getElementById('sy'), iz=document.getElementById('sz');
+  var botones=document.querySelectorAll('#presets button'), antes=[];
+  function cabe(d,m){var a=[d[0],d[1]].sort(function(p,q){return p-q}), b=[m[0],m[1]].sort(function(p,q){return p-q});return a[0]<=b[0]&&a[1]<=b[1]&&d[2]<=m[2];}
+  function fija(el,k,v){el.setAttribute(k,v);el.style[k]=v+'px';}
+  function actualizar(){
+    var x=+ix.value, y=+iy.value, z=+iz.value;
+    document.getElementById('ox').textContent=x+' mm';
+    document.getElementById('oy').textContent=y+' mm';
+    document.getElementById('oz').textContent=z+' mm';
+    var w=Math.min(x,340)*K, hh=Math.min(y,340)*K, hz=Math.min(z,340)*K;
+    var pt=document.getElementById('pTop'); fija(pt,'width',w); fija(pt,'height',hh); fija(pt,'y',Y0-4-hh);
+    var ps=document.getElementById('pSide'); fija(ps,'height',hz); fija(ps,'y',Y0-hz);
+    document.getElementById('fits').innerHTML=maquinas.map(function(m,k){var ok=cabe([x,y,z],m[1]);
+      var pop=(antes.length && antes[k]!==ok)?' pop':''; antes[k]=ok;
+      return '<div class="fit '+(ok?'yes':'no')+pop+'"><b class="'+m[2]+'">'+m[0]+'</b><small>'+(ok?'✓ cabe':'✕ no cabe')+'</small></div>';}).join('');
+  }
+  [].forEach.call(botones,function(b){b.addEventListener('click',function(){
+    var d=b.getAttribute('data-d').split(','); ix.value=d[0]; iy.value=d[1]; iz.value=d[2];
+    [].forEach.call(botones,function(o){o.setAttribute('aria-pressed','false')}); b.setAttribute('aria-pressed','true'); actualizar();});});
+  [ix,iy,iz].forEach(function(s){s.addEventListener('input',function(){[].forEach.call(botones,function(o){o.setAttribute('aria-pressed','false')});actualizar();});});
+  actualizar();
+})();
+</script>
+
+</html>
