@@ -516,6 +516,22 @@ td.save{color:var(--ok);font-weight:600}
 .mlog small{font:500 .72rem var(--mono);color:var(--muted)}
 .mlog small.toca{color:var(--no)} .mlog small.bien{color:var(--ok)}
 
+/* selector Combo / Sin AMS */
+.modo{display:flex;padding:3px;border-radius:999px;background:var(--soft);flex:none}
+.modo button{font:600 .74rem var(--mono);border:0;background:transparent;color:var(--muted);padding:5px 10px;border-radius:999px;cursor:pointer;white-space:nowrap;transition:background-color .25s,color .25s,box-shadow .25s}
+.modo button[aria-pressed="true"]{background:var(--panel);color:var(--a1);box-shadow:0 1px 3px rgba(0,0,0,.15)}
+@media (max-width:560px){.brand span{display:none}.bar-in{gap:8px}.modo button{padding:5px 8px}}
+.pimg use.ams{transition:opacity .35s var(--ease)}
+.m-sin .pimg use.ams{opacity:0}
+.pv.flip{animation:pop .35s var(--ease)}
+.gr-bar i{transition:width .5s var(--ease)}
+table.big tr.r-combo th,table.big tr.r-combo td{font-weight:700}
+.m-sin table.big tr.r-combo th,.m-sin table.big tr.r-combo td{font-weight:400}
+.m-sin table.big tr.r-sin th,.m-sin table.big tr.r-sin td{font-weight:700}
+.shops .up td:nth-child(4){background:var(--a1-soft)}
+.m-sin .shops .up td:nth-child(4){background:transparent;font-weight:400}
+.m-sin .shops .up td:nth-child(2){background:var(--a1-soft);font-weight:700}
+
 /* aparición al hacer scroll: solo movimiento, el contenido ya es visible en reposo */
 @keyframes entra{from{opacity:0;transform:translateY(18px)}}
 .in{animation:entra .6s var(--ease) backwards}
@@ -644,12 +660,13 @@ td.save{color:var(--ok);font-weight:600}
 
 <header class="bar">
   <div class="bar-in">
-    <a class="brand" href="#inicio"><i></i>Tu A1 Combo</a>
+    <a class="brand" href="#inicio"><i></i><span>Tu A1 Combo</span></a>
     <nav class="nav" aria-label="Capítulos">
       <a href="#elegir"><b>1</b><span>Elegir</span></a>
       <a href="#comprar"><b>2</b><span>Comprar</span></a>
       <a href="#recibirla"><b>3</b><span>Al recibirla</span></a>
     </nav>
+    <div class="modo" role="group" aria-label="Qué versión ver"><button type="button" data-m="combo" aria-pressed="true" title="Con AMS: 4 colores">Combo</button><button type="button" data-m="sin" aria-pressed="false" title="Sin AMS: 1 color">Sin AMS</button></div>
     <span class="layer" id="layer">capa 0/120</span>
     <button class="toggle" id="themeBtn" type="button">◐ Tema</button>
   </div>
@@ -663,10 +680,10 @@ td.save{color:var(--ok);font-weight:600}
       <h1>Tu primera impresora 3D: la <span class="c-a1">A1 Combo</span></h1>
       <p>Todo lo que necesitas para empezar, en orden: <b>por qué la A1 Combo</b>, dónde comprarla más barata, qué filamento y accesorios pedir, y qué hacer cuando llegue.</p>
       <div class="stats">
-        <div class="stat hot"><b data-count="339">339</b><small>€ en la tienda oficial</small></div>
+        <div class="stat hot"><b class="pv" data-count="339" data-c="339" data-s="239">339</b><small class="pv" data-c="€ la A1 Combo" data-s="€ la A1 sin AMS">€ la A1 Combo</small></div>
         <div class="stat"><b data-count="256">256</b><small>mm por lado</small></div>
-        <div class="stat"><b data-count="4">4</b><small>colores con el AMS lite</small></div>
-        <div class="stat"><b>≈ 440</b><small>€ con filamento y accesorios</small></div>
+        <div class="stat"><b class="pv" data-count="4" data-c="4" data-s="1">4</b><small class="pv" data-c="colores con el AMS lite" data-s="color sin AMS">colores con el AMS lite</small></div>
+        <div class="stat"><b class="pv" data-c="≈ 440" data-s="≈ 340">≈ 440</b><small>€ con filamento y accesorios</small></div>
       </div>
       <div class="route">
         <a href="#elegir"><b>1</b>Elegir</a>
@@ -689,56 +706,56 @@ td.save{color:var(--ok);font-weight:600}
   </div>
 
   <div class="chapter" id="elegir">
-    <header class="ch-head"><span class="ch-num">1</span><div><h2>Elegir</h2><p>Las seis impresoras de Bambu Lab frente a frente, si te cabe lo que quieres imprimir, qué ganas subiendo de gama y cuál te conviene.</p></div></header>
+    <header class="ch-head"><span class="ch-num">1</span><div><h2>Elegir</h2><p>Usa el selector <b>Combo / Sin AMS</b> de la barra de arriba para ver todos los precios con o sin AMS. Las seis impresoras de Bambu Lab frente a frente, si te cabe lo que quieres imprimir, qué ganas subiendo de gama y cuál te conviene.</p></div></header>
     <section aria-labelledby="h-dec">
       <div class="sec-head"><span class="eyebrow">La decisión</span><h3 id="h-dec">Las seis impresoras de Bambu Lab que tienen sentido</h3></div>
       <p>Todas calibran solas, imprimen a mucha velocidad y usan la misma app. Precio Combo (con AMS para 4 colores) de Black Friday, con el de hace unas semanas tachado. <b>Para empezar con PLA y multicolor, la A1 Combo es la que más da por su precio.</b></p>
       <div class="pks">
         <article class="pk feat">
           <span class="tag c-a1">La elegida</span>
-          <svg class="pimg" viewBox="0 0 270 120" aria-hidden="true"><use href="#i-a1" x="0" y="0" width="160" height="120"/><use href="#i-amslite" x="168" y="0" width="100" height="120"/></svg>
-          <h4>A1 Combo</h4>
-          <div class="pk-price"><b>339 €</b><s>369 €</s><small>sin AMS: 239 €</small></div>
-          <ul><li>256 mm por lado y 4 colores con el AMS lite</li><li>Cama hasta 100 °C: PLA y PETG sin problema</li><li>La mejor relación precio y lo que hace</li></ul>
+          <svg class="pimg" viewBox="0 0 270 120" aria-hidden="true"><use href="#i-a1" x="0" y="0" width="160" height="120"/><use class="ams" href="#i-amslite" x="168" y="0" width="100" height="120"/></svg>
+          <h4><span class="pv" data-c="A1 Combo" data-s="A1 sin AMS">A1 Combo</span></h4>
+          <div class="pk-price"><b class="pv" data-c="339 €" data-s="239 €">339 €</b><s class="pv" data-c="369 €" data-s="259 €">369 €</s><small class="pv" data-c="sin AMS: 239 €" data-s="Combo: 339 €">sin AMS: 239 €</small></div>
+          <ul><li>256 mm por lado; con el AMS lite, 4 colores</li><li>Cama hasta 100 °C: PLA y PETG sin problema</li><li>La mejor relación precio y lo que hace</li></ul>
           <a class="store" href="https://eu.store.bambulab.com/es/products/a1" target="_blank" rel="noopener">Ver en la tienda oficial →</a>
         </article>
         <article class="pk">
           <span class="tag c-mini">La más barata</span>
-          <svg class="pimg" viewBox="0 0 270 120" aria-hidden="true"><use href="#i-mini" x="0" y="0" width="160" height="120"/><use href="#i-amslite" x="168" y="0" width="100" height="120"/></svg>
-          <h4>A1 mini Combo</h4>
-          <div class="pk-price"><b>279 €</b><s>299 €</s><small>sin AMS: 179 €</small></div>
+          <svg class="pimg" viewBox="0 0 270 120" aria-hidden="true"><use href="#i-mini" x="0" y="0" width="160" height="120"/><use class="ams" href="#i-amslite" x="168" y="0" width="100" height="120"/></svg>
+          <h4><span class="pv" data-c="A1 mini Combo" data-s="A1 mini sin AMS">A1 mini Combo</span></h4>
+          <div class="pk-price"><b class="pv" data-c="279 €" data-s="179 €">279 €</b><s class="pv" data-c="299 €" data-s="189 €">299 €</s><small class="pv" data-c="sin AMS: 179 €" data-s="Combo: 279 €">sin AMS: 179 €</small></div>
           <ul><li>Ocupa poco: 35 × 32 cm</li><li>Solo 180 mm por lado</li><li>Cama hasta 80 °C: el PETG va justo</li></ul>
           <a class="store" href="https://eu.store.bambulab.com/es/products/a1-mini" target="_blank" rel="noopener">Ver en la tienda oficial →</a>
         </article>
         <article class="pk">
           <span class="tag ">La grande</span>
-          <svg class="pimg" viewBox="0 0 270 120" aria-hidden="true"><use href="#i-a2l" x="0" y="0" width="160" height="120"/><use href="#i-amslite" x="168" y="0" width="100" height="120"/></svg>
-          <h4>A2L Combo</h4>
-          <div class="pk-price"><b>449 €</b><s>489 €</s><small>sin AMS: 349 €</small></div>
+          <svg class="pimg" viewBox="0 0 270 120" aria-hidden="true"><use href="#i-a2l" x="0" y="0" width="160" height="120"/><use class="ams" href="#i-amslite" x="168" y="0" width="100" height="120"/></svg>
+          <h4><span class="pv" data-c="A2L Combo" data-s="A2L sin AMS">A2L Combo</span></h4>
+          <div class="pk-price"><b class="pv" data-c="449 €" data-s="349 €">449 €</b><s class="pv" data-c="489 €" data-s="379 €">489 €</s><small class="pv" data-c="sin AMS: 349 €" data-s="Combo: 449 €">sin AMS: 349 €</small></div>
           <ul><li>330 × 320 × 325 mm: el doble de volumen que la A1</li><li>Abierta y con cama hasta 80 °C</li><li>Admite módulos de corte y de dibujo</li></ul>
           <a class="store" href="https://eu.store.bambulab.com/es/products/a2l" target="_blank" rel="noopener">Ver en la tienda oficial →</a>
         </article>
         <article class="pk">
           <span class="tag ">Cerrada y barata</span>
-          <svg class="pimg" viewBox="0 0 270 120" aria-hidden="true"><use href="#i-box" x="0" y="0" width="160" height="120"/><use href="#i-ams" x="150" y="50" width="120" height="34"/></svg>
-          <h4>P1S Combo</h4>
-          <div class="pk-price"><b>469 €</b><s>529 €</s><small>sin AMS: 349 €</small></div>
+          <svg class="pimg" viewBox="0 0 270 120" aria-hidden="true"><use href="#i-box" x="0" y="0" width="160" height="120"/><use class="ams" href="#i-ams" x="150" y="50" width="120" height="34"/></svg>
+          <h4><span class="pv" data-c="P1S Combo" data-s="P1S sin AMS">P1S Combo</span></h4>
+          <div class="pk-price"><b class="pv" data-c="469 €" data-s="349 €">469 €</b><s class="pv" data-c="529 €" data-s="379 €">529 €</s><small class="pv" data-c="sin AMS: 349 €" data-s="Combo: 469 €">sin AMS: 349 €</small></div>
           <ul><li>Cerrada: ABS y ASA</li><li>Pantalla pequeña sin táctil</li><li>Actualizaciones garantizadas hasta 2028</li></ul>
           <a class="store" href="https://eu.store.bambulab.com/es/products/p1s" target="_blank" rel="noopener">Ver en la tienda oficial →</a>
         </article>
         <article class="pk">
           <span class="tag ">Cerrada y moderna</span>
-          <svg class="pimg" viewBox="0 0 270 120" aria-hidden="true"><use href="#i-p2s" x="0" y="0" width="160" height="120"/><use href="#i-ams" x="150" y="50" width="120" height="34"/></svg>
-          <h4>P2S Combo</h4>
-          <div class="pk-price"><b>599 €</b><s>699 €</s><small>sin AMS: 449 €</small></div>
+          <svg class="pimg" viewBox="0 0 270 120" aria-hidden="true"><use href="#i-p2s" x="0" y="0" width="160" height="120"/><use class="ams" href="#i-ams" x="150" y="50" width="120" height="34"/></svg>
+          <h4><span class="pv" data-c="P2S Combo" data-s="P2S sin AMS">P2S Combo</span></h4>
+          <div class="pk-price"><b class="pv" data-c="599 €" data-s="449 €">599 €</b><s class="pv" data-c="699 €" data-s="519 €">699 €</s><small class="pv" data-c="sin AMS: 449 €" data-s="Combo: 599 €">sin AMS: 449 €</small></div>
           <ul><li>Boquilla endurecida y cama a 110 °C de serie</li><li>Detección de fallos con IA y pantalla táctil de 5"</li><li>Actualizaciones garantizadas hasta 2030</li></ul>
           <a class="store" href="https://eu.store.bambulab.com/es/products/p2s" target="_blank" rel="noopener">Ver en la tienda oficial →</a>
         </article>
         <article class="pk">
           <span class="tag ">Doble boquilla</span>
-          <svg class="pimg" viewBox="0 0 270 120" aria-hidden="true"><use href="#i-x2d" x="0" y="0" width="160" height="120"/><use href="#i-ams" x="150" y="50" width="120" height="34"/></svg>
-          <h4>X2D Combo</h4>
-          <div class="pk-price"><b>749 €</b><s>849 €</s><small>sin AMS: 549 €</small></div>
+          <svg class="pimg" viewBox="0 0 270 120" aria-hidden="true"><use href="#i-x2d" x="0" y="0" width="160" height="120"/><use class="ams" href="#i-ams" x="150" y="50" width="120" height="34"/></svg>
+          <h4><span class="pv" data-c="X2D Combo" data-s="X2D sin AMS">X2D Combo</span></h4>
+          <div class="pk-price"><b class="pv" data-c="749 €" data-s="549 €">749 €</b><s class="pv" data-c="849 €" data-s="629 €">849 €</s><small class="pv" data-c="sin AMS: 549 €" data-s="Combo: 749 €">sin AMS: 549 €</small></div>
           <ul><li>Dos boquillas: soportes más fáciles y menos purga</li><li>Cama a 120 °C y filtro de aire</li><li>Para quien ya domina la impresión</li></ul>
           <a class="store" href="https://eu.store.bambulab.com/es/products/x2d" target="_blank" rel="noopener">Ver en la tienda oficial →</a>
         </article>
@@ -754,8 +771,8 @@ td.save{color:var(--ok);font-weight:600}
         <table class="big">
           <thead><tr><th></th><th class="col-a1mini"><svg class="thumb" viewBox="0 0 160 120" aria-hidden="true"><use href="#i-mini"/></svg><span>A1 mini</span></th><th class="col-a1"><svg class="thumb" viewBox="0 0 160 120" aria-hidden="true"><use href="#i-a1"/></svg><span>A1</span></th><th class="col-a2l"><svg class="thumb" viewBox="0 0 160 120" aria-hidden="true"><use href="#i-a2l"/></svg><span>A2L</span></th><th class="col-p1s"><svg class="thumb" viewBox="0 0 160 120" aria-hidden="true"><use href="#i-box"/></svg><span>P1S</span></th><th class="col-p2s"><svg class="thumb" viewBox="0 0 160 120" aria-hidden="true"><use href="#i-p2s"/></svg><span>P2S</span></th><th class="col-x2d"><svg class="thumb" viewBox="0 0 160 120" aria-hidden="true"><use href="#i-x2d"/></svg><span>X2D</span></th></tr></thead>
           <tbody>
-            <tr><th>Precio sin AMS</th><td class="col-a1mini">179 €</td><td class="col-a1">239 €</td><td class="col-a2l">349 €</td><td class="col-p1s">349 €</td><td class="col-p2s">449 €</td><td class="col-x2d">549 €</td></tr>
-            <tr><th>Precio Combo</th><td class="col-a1mini">279 €</td><td class="col-a1">339 €</td><td class="col-a2l">449 €</td><td class="col-p1s">469 €</td><td class="col-p2s">599 €</td><td class="col-x2d">749 €</td></tr>
+            <tr class="r-sin"><th>Precio sin AMS</th><td class="col-a1mini">179 €</td><td class="col-a1">239 €</td><td class="col-a2l">349 €</td><td class="col-p1s">349 €</td><td class="col-p2s">449 €</td><td class="col-x2d">549 €</td></tr>
+            <tr class="r-combo"><th>Precio Combo</th><td class="col-a1mini">279 €</td><td class="col-a1">339 €</td><td class="col-a2l">449 €</td><td class="col-p1s">469 €</td><td class="col-p2s">599 €</td><td class="col-x2d">749 €</td></tr>
             <tr><th>Volumen</th><td class="col-a1mini"><i class="dot d-no"></i>180 × 180 × 180</td><td class="col-a1"><i class="dot d-ok"></i>256 × 256 × 256</td><td class="col-a2l"><i class="dot d-ok"></i>330 × 320 × 325</td><td class="col-p1s"><i class="dot d-ok"></i>256 × 256 × 256</td><td class="col-p2s"><i class="dot d-ok"></i>256 × 256 × 256</td><td class="col-x2d"><i class="dot d-ok"></i>256 × 256 × 260</td></tr>
             <tr><th>Litros</th><td class="col-a1mini"><i class="dot d-no"></i>5,8 L</td><td class="col-a1"><i class="dot d-ok"></i>16,8 L</td><td class="col-a2l"><i class="dot d-ok"></i>34,3 L</td><td class="col-p1s"><i class="dot d-ok"></i>16,8 L</td><td class="col-p2s"><i class="dot d-ok"></i>16,8 L</td><td class="col-x2d"><i class="dot d-ok"></i>17,0 L</td></tr>
             <tr><th>Tipo</th><td class="col-a1mini">Abierta</td><td class="col-a1">Abierta</td><td class="col-a2l">Abierta</td><td class="col-p1s"><i class="dot d-ok"></i>Cerrada</td><td class="col-p2s"><i class="dot d-ok"></i>Cerrada</td><td class="col-x2d"><i class="dot d-ok"></i>Cerrada</td></tr>
@@ -843,42 +860,42 @@ td.save{color:var(--ok);font-weight:600}
     </section>
     <section aria-labelledby="h-up">
       <div class="sec-head"><span class="eyebrow">Un escalón más</span><h3 id="h-up">¿Y si quiero un modelo superior?</h3></div>
-      <p>Lo que pagas de más (o de menos) respecto a la A1 Combo, y lo que ganas a cambio. <b>Para PLA y multicolor, la A1 saca piezas igual de buenas</b>: lo que cambia es qué materiales puedes usar, el tamaño y la comodidad.</p>
+      <p>Lo que pagas de más (o de menos) respecto a la A1 en la misma versión, y lo que ganas a cambio. <b>Para PLA y multicolor, la A1 saca piezas igual de buenas</b>: lo que cambia es qué materiales puedes usar, el tamaño y la comodidad.</p>
       <div class="gains">
         <div class="gr">
           <svg class="thumb" viewBox="0 0 160 120" aria-hidden="true"><use href="#i-mini"/></svg>
-          <div class="gr-main"><div class="gr-top"><b>A1 mini Combo</b><span class="mono">279 € · −60 €</span></div>
-          <div class="gr-bar"><i style="--w:37.2%"></i></div>
+          <div class="gr-main"><div class="gr-top"><b class="pv" data-c="A1 mini Combo" data-s="A1 mini sin AMS">A1 mini Combo</b><span class="pv mono" data-c="279 € · −60 €" data-s="179 € · −60 €">279 € · −60 €</span></div>
+          <div class="gr-bar"><i data-wc="37.2%" data-ws="23.9%" style="--w:37.2%"></i></div>
           <small>Pierdes: 180 mm y cama a 80 °C. Ganas: ocupa menos.</small></div>
         </div>
         <div class="gr me">
           <svg class="thumb" viewBox="0 0 160 120" aria-hidden="true"><use href="#i-a1"/></svg>
-          <div class="gr-main"><div class="gr-top"><b>A1 Combo</b><span class="mono">339 €</span></div>
-          <div class="gr-bar"><i style="--w:45.3%"></i></div>
+          <div class="gr-main"><div class="gr-top"><b class="pv" data-c="A1 Combo" data-s="A1 sin AMS">A1 Combo</b><span class="pv mono" data-c="339 €" data-s="239 €">339 €</span></div>
+          <div class="gr-bar"><i data-wc="45.3%" data-ws="31.9%" style="--w:45.3%"></i></div>
           <small>La referencia.</small></div>
         </div>
         <div class="gr">
           <svg class="thumb" viewBox="0 0 160 120" aria-hidden="true"><use href="#i-a2l"/></svg>
-          <div class="gr-main"><div class="gr-top"><b>A2L Combo</b><span class="mono">449 € · +110 €</span></div>
-          <div class="gr-bar"><i style="--w:59.9%"></i></div>
+          <div class="gr-main"><div class="gr-top"><b class="pv" data-c="A2L Combo" data-s="A2L sin AMS">A2L Combo</b><span class="pv mono" data-c="449 € · +110 €" data-s="349 € · +110 €">449 € · +110 €</span></div>
+          <div class="gr-bar"><i data-wc="59.9%" data-ws="46.6%" style="--w:59.9%"></i></div>
           <small>Ganas: el doble de volumen y módulos de corte y dibujo. Pierdes: cama a 80 °C.</small></div>
         </div>
         <div class="gr">
           <svg class="thumb" viewBox="0 0 160 120" aria-hidden="true"><use href="#i-box"/></svg>
-          <div class="gr-main"><div class="gr-top"><b>P1S Combo</b><span class="mono">469 € · +130 €</span></div>
-          <div class="gr-bar"><i style="--w:62.6%"></i></div>
+          <div class="gr-main"><div class="gr-top"><b class="pv" data-c="P1S Combo" data-s="P1S sin AMS">P1S Combo</b><span class="pv mono" data-c="469 € · +130 €" data-s="349 € · +110 €">469 € · +130 €</span></div>
+          <div class="gr-bar"><i data-wc="62.6%" data-ws="46.6%" style="--w:62.6%"></i></div>
           <small>Ganas: cerrada (ABS/ASA), filtro, AMS cerrado. Pierdes: pantalla sin táctil y soporte hasta 2028.</small></div>
         </div>
         <div class="gr">
           <svg class="thumb" viewBox="0 0 160 120" aria-hidden="true"><use href="#i-p2s"/></svg>
-          <div class="gr-main"><div class="gr-top"><b>P2S Combo</b><span class="mono">599 € · +260 €</span></div>
-          <div class="gr-bar"><i style="--w:80.0%"></i></div>
+          <div class="gr-main"><div class="gr-top"><b class="pv" data-c="P2S Combo" data-s="P2S sin AMS">P2S Combo</b><span class="pv mono" data-c="599 € · +260 €" data-s="449 € · +210 €">599 € · +260 €</span></div>
+          <div class="gr-bar"><i data-wc="80.0%" data-ws="59.9%" style="--w:80.0%"></i></div>
           <small>Ganas: cerrada, boquilla endurecida, IA, pantalla de 5", soporte hasta 2030.</small></div>
         </div>
         <div class="gr">
           <svg class="thumb" viewBox="0 0 160 120" aria-hidden="true"><use href="#i-x2d"/></svg>
-          <div class="gr-main"><div class="gr-top"><b>X2D Combo</b><span class="mono">749 € · +410 €</span></div>
-          <div class="gr-bar"><i style="--w:100.0%"></i></div>
+          <div class="gr-main"><div class="gr-top"><b class="pv" data-c="X2D Combo" data-s="X2D sin AMS">X2D Combo</b><span class="pv mono" data-c="749 € · +410 €" data-s="549 € · +310 €">749 € · +410 €</span></div>
+          <div class="gr-bar"><i data-wc="100.0%" data-ws="73.3%" style="--w:100.0%"></i></div>
           <small>Ganas: dos boquillas, cama a 120 °C, cámara del cabezal y soporte hasta 2031.</small></div>
         </div>
       </div>
@@ -1435,7 +1452,7 @@ td.save{color:var(--ok);font-weight:600}
   /* cifras de la portada */
   if(!quieto){[].forEach.call(document.querySelectorAll('[data-count]'),function(el){
     var fin=+el.getAttribute('data-count'), t0=null;
-    function paso(ts){if(!t0)t0=ts;var k=Math.min(1,(ts-t0)/900);el.textContent=Math.round(fin*(1-Math.pow(1-k,3)));if(k<1)requestAnimationFrame(paso);}
+    function paso(ts){if(!t0)t0=ts;fin=+el.getAttribute('data-count');var k=Math.min(1,(ts-t0)/900);el.textContent=Math.round(fin*(1-Math.pow(1-k,3)));if(k<1)requestAnimationFrame(paso);}
     requestAnimationFrame(paso);
   });}
 
@@ -1635,6 +1652,23 @@ td.save{color:var(--ok);font-weight:600}
     b.addEventListener('click',function(){guardar(key,String(Date.now()));pinta();});
     pinta();
   });
+
+  /* selector global Combo / Sin AMS */
+  var modoBtns=[].slice.call(document.querySelectorAll('.modo button'));
+  function ponModo(m,anima){
+    root.classList.toggle('m-sin',m==='sin');
+    modoBtns.forEach(function(b){b.setAttribute('aria-pressed',b.getAttribute('data-m')===m?'true':'false');});
+    [].forEach.call(document.querySelectorAll('.pv'),function(el){var t=el.getAttribute(m==='sin'?'data-s':'data-c');if(el.textContent!==t){el.textContent=t;if(anima&&!quieto){el.classList.remove('flip');void el.offsetWidth;el.classList.add('flip');}}
+      if(el.hasAttribute('data-count'))el.setAttribute('data-count',t);});
+    [].forEach.call(document.querySelectorAll('.gr-bar i[data-wc]'),function(i){i.style.animation='none';i.style.width=i.getAttribute(m==='sin'?'data-ws':'data-wc');});
+    guardar('modo',m);
+  }
+  modoBtns.forEach(function(b){b.addEventListener('click',function(){
+    var m=b.getAttribute('data-m'); ponModo(m,true);
+    var v=document.querySelector('input[name="ver"][value="'+(m==='sin'?'sin':'combo')+'"]'); if(v&&!(m==='combo'&&val('ver')==='pro')){v.checked=true;calcula(true);}
+    var c=document.querySelector('input[name="q-col"][value="'+(m==='sin'?'uno':'multi')+'"]'); if(c){c.checked=true;recomienda(true);}
+  });});
+  if(leer('modo')==='sin') ponModo('sin',false);
 
   /* simulador de tamaño (0,88 px por mm; base de las camas en y = 330) */
   var K=0.88, Y0=330;
