@@ -8,6 +8,7 @@ A one-page Spanish guide to choosing, buying and setting up a first Bambu Lab 3D
 - Scale simulator to check whether a part fits each printer, and a recommender that picks a printer from what you want to print.
 - Order calculator (printer, version, filament and accessories), cost-per-print calculator and filament advice.
 - Setup checklists, first-week plan, slicer settings, beginner models to print, troubleshooting, maintenance log and glossary.
+- Floating index for every section and a progress summary of your setup, first week, printed models and maintenance.
 - Works on mobile, light/dark theme; checklists and calculators are saved in your browser only.
 
 Prices are Black Friday prices from the official EU store and specs from Bambu Lab's comparison page, checked on 28 November 2026. They change often: check the store before buying. Not affiliated with Bambu Lab. Illustrations are original drawings.

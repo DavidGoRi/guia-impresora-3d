@@ -549,6 +549,36 @@ table.big tr.r-combo th,table.big tr.r-combo td{font-weight:700}
 .m-sin .opt.o-combo b{color:var(--fg)}
 .m-sin .opt.o-sin{border-color:color-mix(in srgb,var(--a1) 60%,var(--line));background:var(--a1-soft)}
 .m-sin .opt.o-sin b{color:var(--a1)}
+/* aviso, progreso e índice */
+.aviso{padding:12px 14px;border-radius:12px;background:color-mix(in srgb,var(--warn) 16%,transparent);border:1px solid color-mix(in srgb,var(--warn) 45%,var(--line));font-size:.9rem;color:var(--fg)}
+.prog{display:grid;gap:8px;padding:14px 16px;border-radius:14px;background:var(--panel);border:1px solid var(--line)}
+.prog-h{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.reset{font:500 .72rem var(--mono);background:transparent;border:1px solid var(--line);color:var(--muted);border-radius:999px;padding:4px 10px;cursor:pointer;transition:border-color .2s,color .2s,background-color .2s}
+.reset:hover{border-color:var(--no);color:var(--no)}
+.reset.armado{border-color:var(--no);background:var(--no);color:#fff}
+.pg{display:grid;grid-template-columns:130px minmax(0,1fr) 96px;gap:10px;align-items:center;text-decoration:none;font-size:.86rem;padding:2px 0}
+.pg:hover{color:var(--a1)}
+.pg i{height:8px;border-radius:99px;background:var(--soft);overflow:hidden;display:block}
+.pg i b{display:block;height:100%;width:0;background:var(--a1);border-radius:99px;transition:width .6s var(--ease)}
+.pg em{font:500 .76rem var(--mono);font-style:normal;color:var(--muted);text-align:right;white-space:nowrap}
+.pg em.toca{color:var(--no)} .pg em.ok{color:var(--ok)}
+@media (max-width:420px){.pg{grid-template-columns:110px minmax(0,1fr) 84px}}
+.fab{position:fixed;right:calc(16px + env(safe-area-inset-right,0px));bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:25;font:600 .86rem var(--body);padding:11px 16px;border-radius:999px;border:0;background:var(--fg);color:var(--panel);box-shadow:var(--shadow);cursor:pointer;transition:transform .3s var(--ease),opacity .3s}
+.fab:hover{transform:translateY(-2px)}
+.fab.oculto{opacity:0;pointer-events:none;transform:translateY(12px)}
+.sheet{position:fixed;inset:0;z-index:40;background:rgba(0,0,0,.4);display:flex;justify-content:flex-end;align-items:flex-end}
+.sheet-in{width:min(380px,100%);max-height:min(80vh,640px);overflow:auto;margin:0 calc(12px + env(safe-area-inset-right,0px)) calc(12px + env(safe-area-inset-bottom,0px));background:var(--panel);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);padding:16px;display:grid;gap:10px;align-content:start;animation:entra .3s var(--ease)}
+@media (max-width:480px){.sheet-in{margin:0;border-radius:18px 18px 0 0;padding-bottom:calc(16px + env(safe-area-inset-bottom,0px))}}
+.sheet-h{display:flex;justify-content:space-between;align-items:center}
+.sheet-h b{font:800 1.2rem var(--display)}
+.sheet-h button{border:0;background:var(--soft);color:var(--fg);width:32px;height:32px;border-radius:50%;cursor:pointer}
+#sheetNav{display:grid;gap:12px}
+#sheetNav .sg>b{display:block;font:600 .68rem var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--a1);margin-bottom:4px}
+#sheetNav a{display:block;padding:7px 10px;border-radius:8px;text-decoration:none;font-size:.92rem}
+#sheetNav a:hover,#sheetNav a.on{background:var(--soft);color:var(--fg)}
+#sheetNav a.on{font-weight:600}
+.sheet-top{font:600 .82rem var(--mono);color:var(--a1);text-decoration:none;padding:8px 10px}
+
 /* aparición al hacer scroll: solo movimiento, el contenido ya es visible en reposo */
 @keyframes entra{from{opacity:0;transform:translateY(18px)}}
 .in{animation:entra .6s var(--ease) backwards}
@@ -702,12 +732,21 @@ table.big tr.r-combo th,table.big tr.r-combo td{font-weight:700}
         <div class="stat"><b class="pv" data-count="4" data-c="4" data-s="1">4</b><small class="pv" data-c="colores con el AMS lite" data-s="color sin AMS">colores con el AMS lite</small></div>
         <div class="stat"><b class="pv" data-c="≈ 440" data-s="≈ 340">≈ 440</b><small>€ con filamento y accesorios</small></div>
       </div>
+      <p class="aviso" id="aviso" hidden>Los precios son de la semana de Black Friday (28 de noviembre de 2026). Si lees esto más tarde, pueden haber subido: comprueba el precio en la tienda oficial antes de comprar.</p>
       <div class="route">
         <a href="#elegir"><b>1</b>Elegir</a>
         <a href="#comprar"><b>2</b>Comprar</a>
         <a href="#recibirla"><b>3</b>Al recibirla</a>
         <a href="#h-models" class="alt"><b>★</b>Qué imprimir primero</a>
         <a href="#h-calc" class="alt"><b>€</b>Calcula tu pedido</a>
+      </div>
+      <div class="prog" id="prog2" aria-label="Tu progreso">
+        <div class="prog-h"><span class="eyebrow">Tu progreso</span><button type="button" class="reset" id="resetBtn">Borrar mis marcas</button></div>
+        <a class="pg" href="#h-care"><span>Puesta en marcha</span><i><b id="pg1"></b></i><em id="pt1">0/5</em></a>
+        <a class="pg" href="#h-semana"><span>Primera semana</span><i><b id="pg2"></b></i><em id="pt2">0/7</em></a>
+        <a class="pg" href="#h-models"><span>Modelos impresos</span><i><b id="pg3"></b></i><em id="pt3">0/12</em></a>
+        <a class="pg" href="#h-care"><span>Mantenimiento</span><i><b id="pg4"></b></i><em id="pt4">sin empezar</em></a>
+        <small class="note">Se guarda solo en este navegador.</small>
       </div>
     </div>
     <div class="printer" aria-hidden="true">
@@ -1443,6 +1482,14 @@ table.big tr.r-combo th,table.big tr.r-combo td{font-weight:700}
     <p>Los precios cambian a diario. Comprueba el total en el carrito.</p>
   </div>
 </main>
+<button type="button" class="fab" id="fab" aria-expanded="false" aria-controls="sheet"><span aria-hidden="true">☰</span> Índice</button>
+<div class="sheet" id="sheet" hidden>
+  <div class="sheet-in" role="dialog" aria-label="Índice de la guía">
+    <div class="sheet-h"><b>Índice</b><button type="button" id="sheetClose" aria-label="Cerrar el índice">✕</button></div>
+    <nav id="sheetNav"></nav>
+    <a class="sheet-top" href="#inicio">↑ Volver arriba</a>
+  </div>
+</div>
 
 <script>
 (function(){
@@ -1710,6 +1757,69 @@ table.big tr.r-combo th,table.big tr.r-combo td{font-weight:700}
     var c=document.querySelector('input[name="q-col"][value="'+(m==='sin'?'uno':'multi')+'"]'); if(c){c.checked=true;recomienda(true);}
   });});
   if(leer('modo')==='sin') ponModo('sin',false);
+
+  /* aviso de precios antiguos (a partir del 2 de diciembre de 2026) */
+  if(Date.now()>Date.UTC(2026,11,2)) document.getElementById('aviso').hidden=false;
+
+  /* progreso */
+  function barra(i,h,t,txt,cls){document.getElementById('pg'+i).style.width=(t?h/t*100:0)+'%';var e=document.getElementById('pt'+i);e.textContent=txt||(h+'/'+t);e.className=cls||'';}
+  function progreso(){
+    var l0=document.querySelectorAll('.checks.tick')[0];
+    barra(1,l0?l0.querySelectorAll('li.done').length:0,l0?l0.children.length:5);
+    var w=document.querySelector('.week'); barra(2,w?w.querySelectorAll('li.done').length:0,7);
+    barra(3,document.querySelectorAll('#models .model.done').length,document.querySelectorAll('#models .model').length);
+    var reg=[].slice.call(document.querySelectorAll('.mlog small'));
+    var hechas=reg.filter(function(x){return x.className;}).length, toca=reg.filter(function(x){return x.className==='toca';}).length;
+    if(!hechas) barra(4,0,1,'sin empezar');
+    else if(toca) barra(4,reg.length-toca,reg.length,toca+(toca>1?' tareas tocan':' tarea toca'),'toca');
+    else barra(4,hechas,reg.length,'al día','ok');
+  }
+  document.addEventListener('click',function(){setTimeout(progreso,0);});
+  document.addEventListener('keyup',function(){setTimeout(progreso,0);});
+  progreso();
+  var rb=document.getElementById('resetBtn'), rt=null;
+  rb.addEventListener('click',function(e){
+    e.preventDefault();
+    if(!rb.classList.contains('armado')){
+      rb.classList.add('armado'); rb.textContent='Pulsa otra vez para borrar';
+      clearTimeout(rt); rt=setTimeout(function(){rb.classList.remove('armado');rb.textContent='Borrar mis marcas';},4000);
+      return;
+    }
+    var re=/^(chk-|modelo-|mant-)/;
+    try{Object.keys(localStorage).forEach(function(k){if(re.test(k))localStorage.removeItem(k);});}catch(err){}
+    Object.keys(mem).forEach(function(k){if(re.test(k))delete mem[k];});
+    [].forEach.call(document.querySelectorAll('.checks.tick li.done'),function(li){li.classList.remove('done');li.setAttribute('aria-checked','false');});
+    [].forEach.call(document.querySelectorAll('#models .model.done'),function(m){m.classList.remove('done');m.querySelector('.hecho').setAttribute('aria-pressed','false');});
+    [].forEach.call(document.querySelectorAll('.mlog small'),function(x){x.textContent='sin registrar';x.className='';});
+    var hc=document.getElementById('hechos'); if(hc) hc.textContent='0 de '+document.querySelectorAll('#models .model').length+' impresos.';
+    clearTimeout(rt); rb.classList.remove('armado'); rb.textContent='Marcas borradas';
+    setTimeout(function(){rb.textContent='Borrar mis marcas';},2500);
+    progreso();
+  });
+
+  /* índice flotante */
+  var fab=document.getElementById('fab'), sheet=document.getElementById('sheet'), sn=document.getElementById('sheetNav');
+  [].forEach.call(document.querySelectorAll('.chapter'),function(ch){
+    var g=document.createElement('div'); g.className='sg';
+    var t=document.createElement('b'); t.textContent=ch.querySelector('.ch-num').textContent+' · '+ch.querySelector('h2').textContent; g.appendChild(t);
+    [].forEach.call(ch.querySelectorAll('section h3[id]'),function(h){var a=document.createElement('a');a.href='#'+h.id;a.textContent=h.textContent;g.appendChild(a);});
+    sn.appendChild(g);
+  });
+  function abre(on){
+    sheet.hidden=!on; fab.setAttribute('aria-expanded',on?'true':'false');
+    if(on){
+      var act=null;
+      [].forEach.call(sn.querySelectorAll('a'),function(a){var t=document.getElementById(a.getAttribute('href').slice(1));a.classList.remove('on');if(t&&t.getBoundingClientRect().top<innerHeight*.4)act=a;});
+      if(act){act.classList.add('on');act.scrollIntoView({block:'nearest'});}
+      document.getElementById('sheetClose').focus();
+    } else fab.focus();
+  }
+  fab.addEventListener('click',function(){abre(true);});
+  document.getElementById('sheetClose').addEventListener('click',function(){abre(false);});
+  sheet.addEventListener('click',function(e){if(e.target===sheet||e.target.tagName==='A')abre(false);});
+  addEventListener('keydown',function(e){if(e.key==='Escape'&&!sheet.hidden)abre(false);});
+  function verFab(){fab.classList.toggle('oculto',scrollY<innerHeight*.6);}
+  addEventListener('scroll',verFab,{passive:true}); verFab();
 
   /* simulador de tamaño (0,88 px por mm; base de las camas en y = 330) */
   var K=0.88, Y0=330;
